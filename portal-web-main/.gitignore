@@ -1,0 +1,11 @@
+.DS_Store
+/server/src/config/test.yml
+/server/src/config/prod.yml
+/admin-vue3/dist
+/docs/.vitepress/cache
+/docs/node_modules
+/docs/dist
+/**/node_modules
+/origin-html
+/prototype
+/server/public/demo_img
