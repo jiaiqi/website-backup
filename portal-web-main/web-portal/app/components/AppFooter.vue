@@ -45,7 +45,7 @@ const defaultLinks: LinkItem[] = [
 ]
 
 // 友情链接数据
-const links = ref<LinkItem[]>([...defaultLinks])
+const links = ref<LinkItem[]>([])
 
 // 默认配置
 const defaultConfig: SiteConfig = {
@@ -128,7 +128,7 @@ onMounted(async () => {
             <p>中国文艺志愿者微信公众号</p>
           </div>
         </div>
-        <p class="text-xs textwhite-700 tracking-widest mb-4 text-center ">江夏区社工部 江夏区文学艺术界联合会主管 江夏区文艺志愿者协会主办 普生创艺园 海移教育 协办</p>
+        <!-- <p class="text-xs textwhite-700 tracking-widest mb-4 text-center ">江夏区社工部 江夏区文学艺术界联合会主管 江夏区文艺志愿者协会主办 普生创艺园 海移教育 协办</p> -->
 
         <!-- 版权信息区域 -->
         <div class="copyright-box">
