@@ -6607,6 +6607,47 @@
         ]
       }
     },
+    "/cms/quick-link/all": {
+      "get": {
+        "operationId": "QuickLinkController_findAll",
+        "summary": "获取所有启用的快捷链接",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ResultData"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/QuickLinkEntity"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "CMS-快捷链接管理"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/cms/quick-link/{id}": {
       "get": {
         "operationId": "QuickLinkController_findOne",

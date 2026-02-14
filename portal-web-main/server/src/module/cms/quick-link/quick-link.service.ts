@@ -59,4 +59,12 @@ export class QuickLinkService {
 
     return { list, total, pageNum, pageSize };
   }
+
+  async findAll() {
+    const list = await this.quickLinkRepository.find({
+      where: { delFlag: '0', status: '1' },
+      order: { sortOrder: 'ASC' },
+    });
+    return list;
+  }
 }

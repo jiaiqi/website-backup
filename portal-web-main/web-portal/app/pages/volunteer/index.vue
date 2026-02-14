@@ -17,27 +17,27 @@
               <div class="relative w-full block bg-white mt-[7%] rounded-[50px] shadow-[0_1px_15px_0_rgba(0,0,0,0.1)]">
                 <div class="flex flex-row py-5 px-4">
                   <div class="entry-item">
-                    <a href="#" class="loginindex"><i class="fa fa-user loginindexi"></i></a>
-                    <a href="#" class="loginindex">文艺志愿者登录</a>
+                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-user loginindexi"></i></a>
+                    <a href="/volunteer/register" class="loginindex">文艺志愿者登录</a>
                   </div>
                   <div class="entry-item borderleft">
-                    <a href="#" class="loginindex"><i class="fa fa-users loginindexi"></i></a>
-                    <a href="#" class="loginindex">文艺志愿组织登录</a>
+                    <a href="https://zg.wyzyz.org/rts/web/clav-xh-admin/PageHome" class="loginindex"><i class="fa fa-users loginindexi"></i></a>
+                    <a href="https://zg.wyzyz.org/rts/web/clav-xh-admin/PageHome" class="loginindex">文艺志愿组织登录</a>
                   </div>
                   <div class="entry-item borderleft">
-                    <a href="#" class="loginindex"><i class="fa fa-bullhorn loginindexi"></i></a>
-                    <a href="#" class="loginindex">重大活动(项目)申报</a>
+                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-bullhorn loginindexi"></i></a>
+                    <a href="/volunteer/register" class="loginindex">重大活动(项目)申报</a>
                   </div>
                   <div class="entry-item borderleft">
-                    <a href="#" class="loginindex"><i class="fa fa-search loginindexi"></i></a>
-                    <a href="#" class="loginindex">文艺志愿组织查询</a>
+                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-search loginindexi"></i></a>
+                    <a href="/volunteer/register" class="loginindex">文艺志愿组织查询</a>
                   </div>
                   <div class="entry-item borderleft z-[1000]">
                     <NuxtLink to="/volunteer/register" class="loginindex"><i class="fa fa-user-plus loginindexi"></i></NuxtLink>
                     <NuxtLink to="/volunteer/register" class="loginindex">文艺志愿者注册</NuxtLink>
                   </div>
                   <div class="entry-item borderleft z-[1000] flex items-end">
-                    <a href="#" class="loginindex">操作文档</a>
+                    <a href="/volunteer/register" class="loginindex">操作文档</a>
                   </div>
                   <div class="entry-item"></div>
                 </div>

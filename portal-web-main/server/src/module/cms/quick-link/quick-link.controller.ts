@@ -29,6 +29,13 @@ export class QuickLinkController {
     return this.quickLinkService.findList(query);
   }
 
+  @ApiOperation({ summary: '获取所有启用的快捷链接' })
+  @ApiDataResponse(QuickLinkEntity, true)
+  @Get('/all')
+  findAll() {
+    return this.quickLinkService.findAll();
+  }
+
   @ApiOperation({ summary: '获取快捷链接详情' })
   @ApiDataResponse(QuickLinkEntity)
   @Get(':id')

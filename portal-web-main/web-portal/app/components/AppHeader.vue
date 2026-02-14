@@ -79,9 +79,9 @@ watch(
 
     <nav class="bg-[#c31f1f] hidden lg:block">
       <div class="mx-auto px-4 max-w-[1200px]">
-        <div class="flex h-[50px] items-center">
+        <div class="flex h-[65px] items-center">
           <div class="flex items-center w-full justify-between">
-            <div class="flex items-center">
+            <div class="flex items-center ">
               <NuxtLink v-for="item in navItems" :key="item.navPath" :to="item.navPath" :target="item.target"
                 class="group text-base text-white px-6 py-3 transition-all duration-200 font-medium">
                 <span class="relative">

@@ -54,11 +54,17 @@ export class SiteConfigService {
       sitePolice: '',
       siteCopyright: '',
       siteContact: '',
+      siteContactUrl: '',
       siteComplaint: '',
+      siteComplaintUrl: '',
       siteForum: '',
+      siteForumUrl: '',
       siteDepartment: '',
+      siteDepartmentUrl: '',
       siteMember: '',
+      siteMemberUrl: '',
       siteOrganization: '',
+      siteOrganizationUrl: '',
       qrcodeUrl: ''
     };
 
@@ -78,20 +84,38 @@ export class SiteConfigService {
         case 'site_contact':
           result.siteContact = value;
           break;
+        case 'site_contact_url':
+          result.siteContactUrl = value;
+          break;
         case 'site_complaint':
           result.siteComplaint = value;
+          break;
+        case 'site_complaint_url':
+          result.siteComplaintUrl = value;
           break;
         case 'site_forum':
           result.siteForum = value;
           break;
+        case 'site_forum_url':
+          result.siteForumUrl = value;
+          break;
         case 'site_department':
           result.siteDepartment = value;
+          break;
+        case 'site_department_url':
+          result.siteDepartmentUrl = value;
           break;
         case 'site_member':
           result.siteMember = value;
           break;
+        case 'site_member_url':
+          result.siteMemberUrl = value;
+          break;
         case 'site_organization':
           result.siteOrganization = value;
+          break;
+        case 'site_organization_url':
+          result.siteOrganizationUrl = value;
           break;
         case 'site_qrcode':
           result.qrcodeUrl = value;

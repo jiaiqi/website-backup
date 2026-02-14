@@ -12,6 +12,7 @@
       <el-table-column label="位置" align="center" prop="linkPosition" width="100">
         <template #default="scope">
           <el-tag v-if="scope.row.linkPosition === 'top'" type="primary">顶部</el-tag>
+          <el-tag v-else-if="scope.row.linkPosition === 'footer'" type="success">底部</el-tag>
           <el-tag v-else type="warning">侧边栏</el-tag>
         </template>
       </el-table-column>
@@ -29,6 +30,7 @@
         </template>
       </el-table-column>
     </el-table>
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     <el-dialog :title="title" v-model="open" width="600px" append-to-body>
       <el-form ref="quickLinkRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="链接名称" prop="linkName">
@@ -41,6 +43,7 @@
           <el-radio-group v-model="form.linkPosition">
             <el-radio label="top">顶部</el-radio>
             <el-radio label="sidebar">侧边栏</el-radio>
+            <el-radio label="footer">底部</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="排序">
@@ -70,6 +73,11 @@ const quickLinkList = ref([])
 const open = ref(false)
 const loading = ref(true)
 const title = ref('')
+const total = ref(0)
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 10,
+})
 const data = reactive({
   form: {},
   rules: {
@@ -80,8 +88,9 @@ const data = reactive({
 const { form, rules } = toRefs(data)
 function getList() {
   loading.value = true
-  listQuickLink().then(res => {
-    quickLinkList.value = res.data || res.list || []
+  listQuickLink(queryParams.value).then(res => {
+    quickLinkList.value = res.data?.list || res.list || []
+    total.value = res.data?.total || res.total || 0
     loading.value = false
   })
 }

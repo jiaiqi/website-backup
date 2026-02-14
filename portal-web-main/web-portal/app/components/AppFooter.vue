@@ -3,22 +3,18 @@ import { ref, onMounted } from 'vue'
 import { useStatistics } from '../composables/useStatistics'
 
 const { getTotalVisits } = useStatistics()
+const { getFullImageUrl } = useImage()
 
 interface LinkItem {
   linkName: string
   linkUrl: string
+  linkPosition?: string
 }
 
 interface SiteConfig {
   siteIcp?: string
   sitePolice?: string
   siteCopyright?: string
-  siteContact?: string
-  siteComplaint?: string
-  siteForum?: string
-  siteDepartment?: string
-  siteMember?: string
-  siteOrganization?: string
   qrcodeUrl?: string
 }
 
@@ -26,7 +22,6 @@ interface ApiResponse<T> {
   data: T
 }
 
-// 默认友情链接
 const defaultLinks: LinkItem[] = [
   { linkName: '中国文联', linkUrl: 'https://www.cflac.org.cn/' },
   { linkName: '中国作协', linkUrl: 'https://www.chinawriter.com.cn/' },
@@ -44,33 +39,31 @@ const defaultLinks: LinkItem[] = [
   { linkName: '中国文学艺术基金会', linkUrl: 'http://www.claf.org.cn/' },
 ]
 
-// 友情链接数据
-const links = ref<LinkItem[]>([])
+const defaultBottomLinks: LinkItem[] = [
+  { linkName: '联系咨询', linkUrl: '#', linkPosition: 'footer' },
+  { linkName: '投诉建议', linkUrl: '#', linkPosition: 'footer' },
+  { linkName: '文艺论坛', linkUrl: '#', linkPosition: 'footer' },
+  { linkName: '职能部门', linkUrl: '#', linkPosition: 'footer' },
+  { linkName: '团体会员', linkUrl: '#', linkPosition: 'footer' },
+  { linkName: '组织机构', linkUrl: '#', linkPosition: 'footer' },
+]
 
-// 默认配置
 const defaultConfig: SiteConfig = {
   siteIcp: '京ICP备14001194号-1',
   sitePolice: '京公网安备11010502025171',
   siteCopyright: '中国文艺志愿者协会 版权所有',
-  siteContact: '联系咨询',
-  siteComplaint: '投诉建议',
-  siteForum: '文艺论坛',
-  siteDepartment: '职能部门',
-  siteMember: '团体会员',
-  siteOrganization: '组织机构',
-  qrcodeUrl: 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20231017112056A013_20240103101656A013_20240103145652A042.png'
+  qrcodeUrl: ''
 }
 
-// 响应式配置数据
+const links = ref<LinkItem[]>([])
+const bottomLinks = ref<LinkItem[]>([])
 const config = ref<SiteConfig>({ ...defaultConfig })
 const api = useApi()
 
-// 总访问量
 const totalVisits = ref(0)
 
 onMounted(async () => {
   try {
-    // 从后台获取友情链接
     const linksRes = await api.get<ApiResponse<LinkItem[]>>('/cms/link/all').catch(() => null)
     if (linksRes?.data && Array.isArray(linksRes.data) && linksRes.data.length > 0) {
       links.value = linksRes.data
@@ -78,29 +71,38 @@ onMounted(async () => {
       links.value = linksRes
     }
 
+    const quickLinksRes = await api.get<ApiResponse<LinkItem[]>>('/cms/quick-link/all').catch(() => null)
+    if (quickLinksRes?.data && Array.isArray(quickLinksRes.data)) {
+      const footerLinks = quickLinksRes.data.filter((link: LinkItem) => link.linkPosition === 'footer')
+      if (footerLinks.length > 0) {
+        bottomLinks.value = footerLinks
+      } else {
+        bottomLinks.value = defaultBottomLinks
+      }
+    } else if (Array.isArray(quickLinksRes)) {
+      const footerLinks = quickLinksRes.filter((link: LinkItem) => link.linkPosition === 'footer')
+      if (footerLinks.length > 0) {
+        bottomLinks.value = footerLinks
+      } else {
+        bottomLinks.value = defaultBottomLinks
+      }
+    } else {
+      bottomLinks.value = defaultBottomLinks
+    }
 
-    // 从后台获取网站配置
     const response = await api.get<ApiResponse<SiteConfig>>('/cms/site-config/all').catch(() => null)
     if (response?.data) {
       config.value = {
-        siteIcp: response.data.site_icp || defaultConfig.siteIcp,
-        sitePolice: response.data.site_police || defaultConfig.sitePolice,
-        siteCopyright: response.data.site_copyright || defaultConfig.siteCopyright,
-        siteContact: response.data.site_contact || defaultConfig.siteContact,
-        siteComplaint: response.data.site_complaint || defaultConfig.siteComplaint,
-        siteForum: response.data.site_forum || defaultConfig.siteForum,
-        siteDepartment: response.data.site_department || defaultConfig.siteDepartment,
-        siteMember: response.data.site_member || defaultConfig.siteMember,
-        siteOrganization: response.data.site_organization || defaultConfig.siteOrganization,
-        qrcodeUrl: response.data.site_qrcode || defaultConfig.qrcodeUrl
+        siteIcp: response.data.siteIcp || defaultConfig.siteIcp,
+        sitePolice: response.data.sitePolice || defaultConfig.sitePolice,
+        siteCopyright: response.data.siteCopyright || defaultConfig.siteCopyright,
+        qrcodeUrl: response.data.qrcodeUrl || defaultConfig.qrcodeUrl
       }
     }
 
-    // 获取总访问量
     totalVisits.value = await getTotalVisits()
   } catch (err) {
     console.error('获取网站配置失败:', err)
-    // 使用默认配置
   }
 })
 </script>
@@ -110,42 +112,32 @@ onMounted(async () => {
     <div class="bottomBox">
       <div class="footer">
         <div class="footerContent">
-          <!-- 左侧链接区域 -->
           <div class="leftBox">
             <h2>链接</h2>
             <div class="links-list">
               <template v-for="(link, index) in links" :key="link.linkName">
                 <a :href="link.linkUrl" target="_blank">{{ link.linkName }}</a>
-                <span v-if="index < links.length - 1">|</span>
+                <span class="link-separator mx-[20px]" v-if="index < links.length - 1">|</span>
               </template>
             </div>
           </div>
-          <!-- 右侧二维码区域 -->
           <div class="rightBox">
             <div class="qrcode">
-              <img src="~/assets/images/qrcode.png" alt="中国文艺志愿者微信公众号">
+              <img v-if="config.qrcodeUrl" :src="getFullImageUrl(config.qrcodeUrl)" alt="中国文艺志愿者微信公众号">
+              <img v-else src="~/assets/images/qrcode.png" alt="中国文艺志愿者微信公众号">
             </div>
             <p>中国文艺志愿者微信公众号</p>
           </div>
         </div>
-        <!-- <p class="text-xs textwhite-700 tracking-widest mb-4 text-center ">江夏区社工部 江夏区文学艺术界联合会主管 江夏区文艺志愿者协会主办 普生创艺园 海移教育 协办</p> -->
 
-        <!-- 版权信息区域 -->
         <div class="copyright-box">
           <div class="copyright">
             <p class="visit-count">网站总访问量 : {{ totalVisits }}</p>
             <p class="bottom-links">
-              <a href="#">{{ config.siteContact }}</a>
-              <span>|</span>
-              <a href="#">{{ config.siteComplaint }}</a>
-              <span>|</span>
-              <a href="#">{{ config.siteForum }}</a>
-              <span>|</span>
-              <a href="#">{{ config.siteDepartment }}</a>
-              <span>|</span>
-              <a href="#">{{ config.siteMember }}</a>
-              <span>|</span>
-              <a href="#">{{ config.siteOrganization }}</a>
+              <template v-for="(link, index) in bottomLinks" :key="link.linkName">
+                <a :href="link.linkUrl" target="_blank">{{ link.linkName }}</a>
+                <span v-if="index < bottomLinks.length - 1">|</span>
+              </template>
             </p>
             <p class="icp-info">
               <a id="beian" target="_blank" href="https://beian.miit.gov.cn/">
@@ -167,9 +159,7 @@ onMounted(async () => {
 }
 
 .bottomBox {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 30px 20px;
+
 }
 
 .footer {
@@ -177,13 +167,15 @@ onMounted(async () => {
 }
 
 .footerContent {
+    max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 30px;
 }
 
-/* 左侧链接区域 */
 .leftBox {
   flex: 1;
   padding-right: 40px;
@@ -221,7 +213,6 @@ onMounted(async () => {
   font-size: 14px;
 }
 
-/* 右侧二维码区域 */
 .rightBox {
   display: flex;
   flex-direction: column;
@@ -250,14 +241,16 @@ onMounted(async () => {
   text-align: center;
 }
 
-/* 版权信息区域 */
 .copyright-box {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  padding-top: 20px;
+  padding: 20px;
+  background: rgba(0,0,0,0.1);
 }
 
 .copyright {
   text-align: center;
+  width: 1200px;
+  opacity: 0.8;
+  margin: 0 auto;
 }
 
 .visit-count {
@@ -293,7 +286,7 @@ onMounted(async () => {
 }
 
 .icp-info {
-  font-size: 12px;
+  font-size: 14px;
   color: #fff;
 }
 
@@ -307,7 +300,6 @@ onMounted(async () => {
   text-decoration: underline;
 }
 
-/* 响应式适配 */
 @media (max-width: 768px) {
   .footerContent {
     flex-direction: column;
