@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, IsNumber, IsOptional, IsIn } from 'class-validator';
+import { IsString, IsNumber, IsOptional, IsIn, Min } from 'class-validator';
+import { Type } from 'class-transformer';
 
 export class CreateNavigationDto {
   @ApiProperty({ description: '导航名称' })
@@ -42,12 +43,16 @@ export class UpdateNavigationDto extends CreateNavigationDto {
 
 export class NavigationListDto {
   @ApiProperty({ description: '页码', required: false })
+  @Type(() => Number)
   @IsNumber()
+  @Min(1)
   @IsOptional()
   pageNum?: number;
 
   @ApiProperty({ description: '每页数量', required: false })
+  @Type(() => Number)
   @IsNumber()
+  @Min(1)
   @IsOptional()
   pageSize?: number;
 

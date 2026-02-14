@@ -44,16 +44,20 @@ export class CategoryService {
   }
 
   async findList(query: CategoryListDto) {
-    const { categoryName, status } = query;
+    const { pageNum = 1, pageSize = 10, categoryName, status } = query;
     
     const where: any = { delFlag: '0' };
     if (categoryName) where.categoryName = Like(`%${categoryName}%`);
     if (status) where.status = status;
 
-    return this.categoryRepository.find({
+    const [list, total] = await this.categoryRepository.findAndCount({
       where,
       order: { sortOrder: 'ASC', createTime: 'DESC' },
+      skip: (pageNum - 1) * pageSize,
+      take: pageSize,
     });
+
+    return { list, total, pageNum, pageSize };
   }
 
   async findAll(): Promise<CategoryEntity[]> {

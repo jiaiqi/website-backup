@@ -248,7 +248,7 @@ onMounted(async () => {
 
 .copyright {
   text-align: center;
-  width: 1200px;
+  max-width: 1200px;
   opacity: 0.8;
   margin: 0 auto;
 }
@@ -304,6 +304,7 @@ onMounted(async () => {
   .footerContent {
     flex-direction: column;
     align-items: center;
+    padding: 20px 15px;
   }
 
   .leftBox {
@@ -323,6 +324,22 @@ onMounted(async () => {
 
   .bottom-links span {
     display: none;
+  }
+
+  .icp-info {
+    font-size: 12px;
+    line-height: 1.8;
+    word-break: break-all;
+  }
+
+  .icp-info a {
+    display: block;
+    margin-bottom: 5px;
+    margin-right: 0;
+  }
+
+  .copyright-box {
+    padding: 15px 10px;
   }
 }
 </style>

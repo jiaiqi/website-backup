@@ -41,6 +41,7 @@
         </template>
       </el-table-column>
     </el-table>
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     <el-dialog :title="title" v-model="open" width="600px" append-to-body>
       <el-form ref="navigationRef" :model="form" :rules="rules" label-width="100px">
         <el-form-item label="导航名称" prop="navName">
@@ -88,6 +89,11 @@ const navigationList = ref([])
 const open = ref(false)
 const loading = ref(true)
 const title = ref('')
+const total = ref(0)
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 10
+})
 const data = reactive({
   form: {},
   rules: {
@@ -99,8 +105,9 @@ const { form, rules } = toRefs(data)
 
 function getList() {
   loading.value = true
-  listNavigation().then(res => {
-    navigationList.value = res.data || res.list || []
+  listNavigation(queryParams.value).then(res => {
+    navigationList.value = res.data?.list || res.list || []
+    total.value = res.data?.total || res.total || 0
     loading.value = false
   })
 }

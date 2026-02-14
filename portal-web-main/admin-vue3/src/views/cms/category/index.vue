@@ -51,7 +51,7 @@
         </template>
       </el-table-column>
     </el-table>
-
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     <!-- 添加或修改分类对话框 -->
     <el-dialog :title="title" v-model="open" width="500px" append-to-body>
       <el-form ref="categoryRef" :model="form" :rules="rules" label-width="80px">
@@ -97,10 +97,13 @@ const ids = ref([])
 const single = ref(true)
 const multiple = ref(true)
 const title = ref('')
+const total = ref(0)
 
 const data = reactive({
   form: {},
   queryParams: {
+    pageNum: 1,
+    pageSize: 10,
     categoryName: undefined,
     status: undefined
   },
@@ -116,7 +119,8 @@ const { queryParams, form, rules } = toRefs(data)
 function getList() {
   loading.value = true
   listCategory(queryParams.value).then(res => {
-    categoryList.value = res.data || res.list || []
+    categoryList.value = res.data?.list || res.list || []
+    total.value = res.data?.total || res.total || 0
     loading.value = false
   })
 }

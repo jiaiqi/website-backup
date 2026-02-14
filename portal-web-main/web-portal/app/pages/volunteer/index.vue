@@ -287,6 +287,8 @@ onMounted(async () => {
   height: 400px;
   padding: 0;
   width: 100%;
+  margin-top: -100px;
+  margin-bottom: 50px;
 }
 
 /* .main-footer-bg {

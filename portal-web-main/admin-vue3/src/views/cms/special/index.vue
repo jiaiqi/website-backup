@@ -25,7 +25,7 @@
         </template>
       </el-table-column>
     </el-table>
-
+    <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getSpecialList" />
     <el-dialog :title="specialTitle" v-model="specialOpen" width="600px" append-to-body>
       <el-form ref="specialRef" :model="specialForm" :rules="specialRules" label-width="80px">
         <el-form-item label="专题名称" prop="title">
@@ -227,6 +227,11 @@ const categoryLoading = ref(true)
 const specialTitle = ref('')
 const categoryTitle = ref('')
 const currentSpecialId = ref(null)
+const total = ref(0)
+const queryParams = ref({
+  pageNum: 1,
+  pageSize: 10
+})
 
 const specialData = reactive({
   form: {},
@@ -259,8 +264,9 @@ const { form: articleForm } = toRefs(articleData)
 
 function getSpecialList() {
   loading.value = true
-  listSpecial().then(res => {
-    specialList.value = res.data || res.list || []
+  listSpecial(queryParams.value).then(res => {
+    specialList.value = res.data?.list || res.list || []
+    total.value = res.data?.total || res.total || 0
     loading.value = false
   })
 }
