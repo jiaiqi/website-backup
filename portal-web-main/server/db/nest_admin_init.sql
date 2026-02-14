@@ -11,7 +11,7 @@
  Target Server Version : 80408 (8.4.8)
  File Encoding         : 65001
 
- Date: 08/02/2026 16:40:42
+ Date: 14/02/2026 15:09:07
 */
 
 SET NAMES utf8mb4;
@@ -23,18 +23,18 @@ SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `cms_about_article`;
 CREATE TABLE `cms_about_article` (
   `article_id` int NOT NULL AUTO_INCREMENT,
-  `section_key` varchar(50) NOT NULL COMMENT '栏目标识',
-  `title` varchar(200) NOT NULL COMMENT '文章标题',
-  `content` longtext COMMENT '文章内容',
+  `section_key` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '栏目标识',
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文章标题',
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '文章内容',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  `update_by` varchar(64) NOT NULL DEFAULT '',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`article_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0',
+  PRIMARY KEY (`article_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_about_article
@@ -53,19 +53,19 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_about_section`;
 CREATE TABLE `cms_about_section` (
   `section_id` int NOT NULL AUTO_INCREMENT,
-  `section_key` varchar(50) NOT NULL COMMENT '栏目标识',
-  `section_name` varchar(100) NOT NULL COMMENT '栏目名称',
-  `section_type` varchar(20) NOT NULL DEFAULT 'richText' COMMENT '栏目类型：richText富文本 list列表',
-  `content` longtext COMMENT '富文本内容',
+  `section_key` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '栏目标识',
+  `section_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '栏目名称',
+  `section_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'richText' COMMENT '栏目类型：richText富文本 list列表',
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '富文本内容',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  `update_by` varchar(64) NOT NULL DEFAULT '',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`section_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0',
+  PRIMARY KEY (`section_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_about_section
@@ -84,54 +84,52 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_article`;
 CREATE TABLE `cms_article` (
   `article_id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) NOT NULL COMMENT '文章标题',
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文章标题',
   `category_id` int NOT NULL COMMENT '分类ID',
-  `summary` varchar(500) DEFAULT NULL COMMENT '文章摘要',
-  `cover_image` varchar(255) DEFAULT NULL COMMENT '封面图',
-  `cover_image_source_type` varchar(20) NOT NULL DEFAULT 'upload' COMMENT '封面图片来源类型：upload上传 link链接',
-  `content` longtext COMMENT '文章内容',
-  `source` varchar(100) DEFAULT NULL COMMENT '文章来源',
-  `author` varchar(50) DEFAULT NULL COMMENT '作者',
+  `summary` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '文章摘要',
+  `cover_image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '封面图',
+  `cover_image_source_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'upload' COMMENT '封面图片来源类型：upload上传 link链接',
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '文章内容',
+  `source` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '文章来源',
+  `author` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '作者',
   `publish_time` datetime DEFAULT NULL COMMENT '发布时间',
-  `open_type` varchar(10) NOT NULL DEFAULT 'current' COMMENT '打开方式：current当前页 new新标签页',
+  `open_type` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'current' COMMENT '打开方式：current当前页 new新标签页',
   `view_count` int NOT NULL DEFAULT '0' COMMENT '浏览量',
-  `seo_title` varchar(200) DEFAULT NULL COMMENT 'SEO标题',
-  `seo_keywords` varchar(500) DEFAULT NULL COMMENT 'SEO关键词',
-  `seo_description` varchar(500) DEFAULT NULL COMMENT 'SEO描述',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `seo_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'SEO标题',
+  `seo_keywords` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'SEO关键词',
+  `seo_description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'SEO描述',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '0' COMMENT '状态：0草稿 1已发布 2待审核 3审核通过 4审核不通过',
-  `is_top` varchar(1) NOT NULL DEFAULT '0' COMMENT '是否置顶：0否 1是',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态：0草稿 1已发布 2待审核 3审核通过 4审核不通过',
+  `is_top` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否置顶：0否 1是',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
   `sub_category_id` int DEFAULT NULL COMMENT '子分类ID',
-  `content_type` varchar(20) NOT NULL DEFAULT 'editor' COMMENT '内容类型：editor编辑器 link外部链接',
-  `external_link` varchar(500) DEFAULT NULL COMMENT '外部链接',
-  `audit_status` varchar(1) DEFAULT NULL COMMENT '审核状态：0待审核 1审核通过 2审核不通过',
-  `audit_reason` varchar(500) DEFAULT NULL COMMENT '审核原因',
+  `content_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'editor' COMMENT '内容类型：editor编辑器 link外部链接',
+  `external_link` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '外部链接',
+  `audit_status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '审核状态：0待审核 1审核通过 2审核不通过',
+  `audit_reason` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '审核原因',
   `audit_time` datetime DEFAULT NULL COMMENT '审核时间',
-  `audit_by` varchar(64) DEFAULT NULL COMMENT '审核人',
-  PRIMARY KEY (`article_id`),
-  KEY `FK_1e229d9d745c8b3dc3d0cf21a3b` (`category_id`),
-  CONSTRAINT `FK_1e229d9d745c8b3dc3d0cf21a3b` FOREIGN KEY (`category_id`) REFERENCES `cms_category` (`category_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `audit_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '审核人',
+  PRIMARY KEY (`article_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_article
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (1, '中国文联、中国文艺志愿者协会深入学习宣传贯彻党的二十届三中全会精神', 1, '中国文联、中国文艺志愿者协会召开专题会议，深入学习宣传贯彻党的二十届三中全会精神，研究部署贯彻落实举措。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>7月22日，中国文联、中国文艺志愿者协会召开专题会议，深入学习宣传贯彻党的二十届三中全会精神。</p><p>会议指出，党的二十届三中全会是在以中国式现代化全面推进强国建设、民族复兴伟业的关键时期召开的一次十分重要的会议。全会通过的《决定》，是新时代新征程上推动全面深化改革向广度和深度进军的总动员、总部署。</p><p>会议强调，要把学习宣传贯彻全会精神作为当前和今后一个时期的重大政治任务，切实把思想和行动统一到党中央决策部署上来。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (2, '中国文艺志愿者协会工作年中推进会强调：在新征程上推动文艺志愿服务高质量发展', 1, '中国文艺志愿者协会工作年中推进会在京召开，总结上半年工作，部署下半年重点任务。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>7月15日，中国文艺志愿者协会工作年中推进会在京召开。会议深入学习贯彻习近平新时代中国特色社会主义思想，总结上半年工作，部署下半年重点任务。</p><p>会议指出，上半年，协会紧紧围绕党和国家工作大局，组织开展了一系列主题鲜明、形式多样的文艺志愿服务活动，取得了显著成效。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (3, '与人民同行——新时代文明实践文艺志愿服务走进四川广安', 1, '文艺志愿服务小分队走进四川广安，为当地群众送去精彩的文化盛宴。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/03/26/换届_20240326194203A028.png', 'upload', '<p>7月10日，\"与人民同行——新时代文明实践文艺志愿服务\"活动走进四川广安。来自全国各地的文艺志愿者为当地群众带来了精彩的文艺演出。</p><p>活动现场，文艺志愿者们表演了歌曲、舞蹈、相声、魔术等节目，赢得了现场观众的阵阵掌声。</p><p>此次惠民演出活动是中国文艺志愿者协会\"强基工程\"的重要组成部分，旨在通过文艺志愿服务，丰富基层群众精神文化生活。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (4, '纪念毛泽东同志《在延安文艺座谈会上的讲话》发表82周年座谈会在京召开', 1, '纪念《讲话》发表82周年，重温《讲话》精神，推动新时代文艺事业繁荣发展。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100743A007_20240103145744A044.png', 'upload', '<p>5月23日，纪念毛泽东同志《在延安文艺座谈会上的讲话》发表82周年座谈会在京召开。</p><p>与会代表重温了《讲话》精神，一致认为，《讲话》所阐明的文艺为人民服务的根本方向，至今仍然具有重要的现实指导意义。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (5, '2024年全国文艺志愿服务工作会在云南昆明召开', 1, '全国文艺志愿服务工作会在昆明召开，交流经验，部署工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100333A006_20240103145859A047.png', 'upload', '<p>5月20日，2024年全国文艺志愿服务工作会在云南昆明召开。来自全国各地的文艺志愿服务工作者齐聚一堂，交流经验，部署工作。</p><p>会议强调，要进一步加强武汉联动，形成工作合力，推动文艺志愿服务事业再上新台阶。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (6, '时代风尚——中国文艺志愿者致敬大国重器特别节目在中央广播电视总台播出', 1, '特别节目展现文艺志愿者走进大国重器，致敬建设者的感人故事。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100840A009 (1)_20240103145523A040.png', 'upload', '<p>5月18日，\"时代风尚——中国文艺志愿者致敬大国重器\"特别节目在中央广播电视总台播出。</p><p>节目记录了文艺志愿者走进C919大飞机、港珠澳大桥、中国天眼等大国重器，慰问建设者的感人故事。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (7, '中国文艺志愿者协会党支部开展主题党日活动', 2, '中国文艺志愿者协会党支部开展主题党日活动，学习贯彻党的二十大精神。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210255A439.png', 'upload', '<p>协会党支部组织专题学习，深入学习贯彻习近平新时代中国特色社会主义思想。</p><p>会议要求，全体党员要深刻领会这一思想的核心要义、精神实质、丰富内涵和实践要求，切实做到学思用贯通、知信行统一。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (8, '协会组织党员参观红色教育基地', 2, '协会组织党员参观红色教育基地，传承红色基因，坚定理想信念。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210446A440.png', 'upload', '<p>协会组织党员参观红色教育基地，传承红色基因，坚定理想信念。党员们先后参观了革命纪念馆、烈士陵园等红色教育基地，重温了革命历史。</p><p>通过参观学习，全体党员进一步坚定了理想信念，增强了党性修养，为做好文艺志愿服务工作奠定了坚实的思想基础。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (9, '中国文艺志愿者协会召开党风廉政建设专题会议', 2, '中国文艺志愿者协会召开党风廉政建设专题会议，部署党风廉政建设工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>会议传达了上级关于党风廉政建设工作的要求，总结了协会党风廉政建设工作情况。</p><p>会议强调，要进一步加强党风廉政建设，营造风清气正的政治生态，为文艺志愿服务事业发展提供坚强保障。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (10, '协会党支部开展\"我为群众办实事\"实践活动', 2, '协会党支部开展\"我为群众办实事\"实践活动，深入基层为群众排忧解难。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527094917_20250527094929A372.png', 'upload', '<p>协会党支部开展\"我为群众办实事\"实践活动，深入基层为群众排忧解难。党员志愿者们走进社区、乡村，为群众提供文艺演出、艺术培训等服务。</p><p>通过实践活动，党员志愿者们切实解决了群众的一些实际困难，增强了服务群众的意识和能力。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (11, '学习贯彻习近平新时代中国特色社会主义思想专题党课', 2, '学习贯彻习近平新时代中国特色社会主义思想专题党课，深刻领会习近平新时代中国特色社会主义思想的核心要义。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/微信截图_20250127152109_20250127152122A187.png', 'upload', '<p>学习贯彻习近平新时代中国特色社会主义思想专题党课，深刻领会习近平新时代中国特色社会主义思想的核心要义。党课从理论渊源、实践基础、时代意义等方面进行了系统讲解。</p><p>通过学习，全体党员进一步加深了对习近平新时代中国特色社会主义思想的理解和把握，增强了贯彻落实的自觉性和坚定性。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (1, '中国文联、中国文艺志愿者协会深入学习宣传贯彻党的二十届三中全会精神', 18, '中国文联、中国文艺志愿者协会召开专题会议，深入学习宣传贯彻党的二十届三中全会精神，研究部署贯彻落实举措。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>7月22日，中国文联、中国文艺志愿者协会召开专题会议，深入学习宣传贯彻党的二十届三中全会精神。</p><p>会议指出，党的二十届三中全会是在以中国式现代化全面推进强国建设、民族复兴伟业的关键时期召开的一次十分重要的会议。全会通过的《决定》，是新时代新征程上推动全面深化改革向广度和深度进军的总动员、总部署。</p><p>会议强调，要把学习宣传贯彻全会精神作为当前和今后一个时期的重大政治任务，切实把思想和行动统一到党中央决策部署上来。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 12:03:05.824811', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (2, '中国文艺志愿者协会工作年中推进会强调：在新征程上推动文艺志愿服务高质量发展', 18, '中国文艺志愿者协会工作年中推进会在京召开，总结上半年工作，部署下半年重点任务。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>7月15日，中国文艺志愿者协会工作年中推进会在京召开。会议深入学习贯彻习近平新时代中国特色社会主义思想，总结上半年工作，部署下半年重点任务。</p><p>会议指出，上半年，协会紧紧围绕党和国家工作大局，组织开展了一系列主题鲜明、形式多样的文艺志愿服务活动，取得了显著成效。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 12:03:05.824811', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (3, '与人民同行——新时代文明实践文艺志愿服务走进四川广安', 18, '文艺志愿服务小分队走进四川广安，为当地群众送去精彩的文化盛宴。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/03/26/换届_20240326194203A028.png', 'upload', '<p>7月10日，\"与人民同行——新时代文明实践文艺志愿服务\"活动走进四川广安。来自全国各地的文艺志愿者为当地群众带来了精彩的文艺演出。</p><p>活动现场，文艺志愿者们表演了歌曲、舞蹈、相声、魔术等节目，赢得了现场观众的阵阵掌声。</p><p>此次惠民演出活动是中国文艺志愿者协会\"强基工程\"的重要组成部分，旨在通过文艺志愿服务，丰富基层群众精神文化生活。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 12:03:05.824811', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (4, '纪念毛泽东同志《在延安文艺座谈会上的讲话》发表82周年座谈会在京召开', 18, '纪念《讲话》发表82周年，重温《讲话》精神，推动新时代文艺事业繁荣发展。', '/public/640_20250127152953A190.jpg_1771049373943.jpeg', 'upload', '<p>5月23日，纪念毛泽东同志《在延安文艺座谈会上的讲话》发表82周年座谈会在京召开。</p><p>与会代表重温了《讲话》精神，一致认为，《讲话》所阐明的文艺为人民服务的根本方向，至今仍然具有重要的现实指导意义。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 14:09:35.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (5, '2024年全国文艺志愿服务工作会在云南昆明召开', 18, '全国文艺志愿服务工作会在昆明召开，交流经验，部署工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100333A006_20240103145859A047.png', 'upload', '<p>5月20日，2024年全国文艺志愿服务工作会在云南昆明召开。来自全国各地的文艺志愿服务工作者齐聚一堂，交流经验，部署工作。</p><p>会议强调，要进一步加强全国联动，形成工作合力，推动文艺志愿服务事业再上新台阶。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 12:03:05.824811', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (6, '时代风尚——中国文艺志愿者致敬大国重器特别节目在中央广播电视总台播出', 18, '特别节目展现文艺志愿者走进大国重器，致敬建设者的感人故事。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100840A009 (1)_20240103145523A040.png', 'upload', '<p>5月18日，\"时代风尚——中国文艺志愿者致敬大国重器\"特别节目在中央广播电视总台播出。</p><p>节目记录了文艺志愿者走进C919大飞机、港珠澳大桥、中国天眼等大国重器，慰问建设者的感人故事。</p>', '中国文艺网', '管理员', '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.420986', 'admin', '2026-02-14 12:03:05.824811', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (7, '中国文艺志愿者协会党支部开展主题党日活动', 19, '中国文艺志愿者协会党支部开展主题党日活动，学习贯彻党的二十大精神。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210255A439.png', 'upload', '<p>协会党支部组织专题学习，深入学习贯彻习近平新时代中国特色社会主义思想。</p><p>会议要求，全体党员要深刻领会这一思想的核心要义、精神实质、丰富内涵和实践要求，切实做到学思用贯通、知信行统一。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-14 12:03:05.833386', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (8, '协会组织党员参观红色教育基地', 19, '协会组织党员参观红色教育基地，传承红色基因，坚定理想信念。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210446A440.png', 'upload', '<p>协会组织党员参观红色教育基地，传承红色基因，坚定理想信念。党员们先后参观了革命纪念馆、烈士陵园等红色教育基地，重温了革命历史。</p><p>通过参观学习，全体党员进一步坚定了理想信念，增强了党性修养，为做好文艺志愿服务工作奠定了坚实的思想基础。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-14 12:03:05.833386', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (9, '中国文艺志愿者协会召开党风廉政建设专题会议', 19, '中国文艺志愿者协会召开党风廉政建设专题会议，部署党风廉政建设工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>会议传达了上级关于党风廉政建设工作的要求，总结了协会党风廉政建设工作情况。</p><p>会议强调，要进一步加强党风廉政建设，营造风清气正的政治生态，为文艺志愿服务事业发展提供坚强保障。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-14 12:03:05.833386', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (10, '协会党支部开展\"我为群众办实事\"实践活动', 19, '协会党支部开展\"我为群众办实事\"实践活动，深入基层为群众排忧解难。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527094917_20250527094929A372.png', 'upload', '<p>协会党支部开展\"我为群众办实事\"实践活动，深入基层为群众排忧解难。党员志愿者们走进社区、乡村，为群众提供文艺演出、艺术培训等服务。</p><p>通过实践活动，党员志愿者们切实解决了群众的一些实际困难，增强了服务群众的意识和能力。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-14 12:03:05.833386', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (11, '学习贯彻习近平新时代中国特色社会主义思想专题党课', 19, '学习贯彻习近平新时代中国特色社会主义思想专题党课，深刻领会习近平新时代中国特色社会主义思想的核心要义。', '/public/640_20240326195300A030.jpg_1771051188921.jpeg', 'upload', '<p>学习贯彻习近平新时代中国特色社会主义思想专题党课，深刻领会习近平新时代中国特色社会主义思想的核心要义。党课从理论渊源、实践基础、时代意义等方面进行了系统讲解。</p><p>通过学习，全体党员进一步加深了对习近平新时代中国特色社会主义思想的理解和把握，增强了贯彻落实的自觉性和坚定性。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421609', 'admin', '2026-02-14 14:39:49.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (12, '百花迎春——中国文学艺术界2026春节大联欢', 3, '\"我们的中国梦\"文化进万家活动深入基层，为群众送去文化大餐。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/12/30/mmexport1767076004004_20251230142654A441.jpg', 'upload', '<p>春节期间，\"我们的中国梦\"文化进万家活动走进全国各地，为广大基层群众送去了丰富多彩的文化活动。</p><p>文艺志愿者们深入农村、社区、企业、军营，通过文艺演出、书画赠送、培训辅导等形式，将欢乐和文明送到千家万户。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421924', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (13, '与人民同行——新时代文明实践文艺志愿服务活动', 3, '与人民同行——新时代文明实践文艺志愿服务活动，文艺志愿者深入基层，服务群众。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100209A005_20240103145859A047.png', 'upload', '<p>活动在全国各地同步开展，文艺志愿者们走进社区、乡村、学校、企业等，为群众送去文艺演出和文化服务。</p><p>活动得到了基层群众的热烈欢迎和广泛好评，取得了良好的社会效果。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421924', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (14, '时代风尚——学雷锋文艺志愿服务先进典型宣传活动', 3, '时代风尚——学雷锋文艺志愿服务先进典型宣传活动，宣传优秀文艺志愿者的先进事迹。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100840A009 (1)_20240103145523A040.png', 'upload', '<p>活动通过媒体宣传、事迹报告会等形式，展现了优秀文艺志愿者的良好形象。</p><p>这些先进典型用实际行动践行了雷锋精神，为全社会树立了学习的榜样。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.421924', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
@@ -142,16 +140,16 @@ INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cov
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (19, '优秀文艺志愿者风采展示（二）', 4, '优秀文艺志愿者风采展示（二），展示优秀文艺志愿者的先进事迹。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095142_20250527095153A373.png', 'upload', '<p>优秀文艺志愿者风采展示（二），展示优秀文艺志愿者的先进事迹。这些优秀文艺志愿者来自全国各地，他们用自己的专业特长，为基层群众送去丰富的文化食粮。</p><p>他们的无私奉献精神，激励着更多的人加入到文艺志愿服务的行列中来。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.423989', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (20, '优秀文艺志愿服务组织风采展示', 4, '优秀文艺志愿服务组织风采展示，展示优秀文艺志愿服务组织的先进事迹。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>优秀文艺志愿服务组织风采展示，展示优秀文艺志愿服务组织的先进事迹。这些优秀组织在组织文艺志愿服务活动、培养文艺志愿者队伍等方面发挥了重要作用。</p><p>他们的成功经验，为各地开展文艺志愿服务工作提供了有益借鉴。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.423989', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (21, '中国文艺志愿者协会年度表彰大会', 4, '中国文艺志愿者协会年度表彰大会，表彰年度优秀文艺志愿者和组织。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527094917_20250527094929A372.png', 'upload', '<p>表彰大会对在文艺志愿服务工作中表现突出的个人和组织进行了表彰，颁发了荣誉证书和奖牌。</p><p>表彰大会进一步激发了广大文艺志愿者的工作热情，为推动文艺志愿服务事业发展注入了新的动力。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.423989', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (22, '中国文联文艺志愿服务中心2026年度部门预算公示', 5, '中国文联文艺志愿服务中心2026年度部门预算公示，公开部门预算信息。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210255A439.png', 'upload', '<p>根据《中华人民共和国预算法》等有关规定，现将中国文联文艺志愿服务中心2026年度部门预算予以公示。</p><p>公示时间为2026年2月7日至2月13日，如有异议，请在公示期内向中国文联文艺志愿服务中心反映。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (23, '关于举办2026年文艺志愿者培训班的通知', 5, '关于举办2026年文艺志愿者培训班的通知，培训文艺志愿者专业技能。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210446A440.png', 'upload', '<p>为提高文艺志愿者的专业水平和服务能力，中国文艺志愿者协会决定举办2026年文艺志愿者培训班。</p><p>培训时间为2026年3月15日至3月20日，培训地点为北京，欢迎广大文艺志愿者报名参加。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (24, '关于开展2026年度文艺志愿服务先进典型推荐工作的通知', 5, '关于开展2026年度文艺志愿服务先进典型推荐工作的通知，推荐优秀文艺志愿者。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>为表彰先进、树立典型，中国文艺志愿者协会决定开展2026年度文艺志愿服务先进典型推荐工作。</p><p>推荐截止时间为2026年4月30日，请各单位认真组织推荐工作。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (25, '中国文联文艺志愿服务中心2025年度部门决算公示', 5, '中国文联文艺志愿服务中心2025年度部门决算公示，公开部门决算信息。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527094917_20250527094929A372.png', 'upload', '<p>根据《中华人民共和国预算法》等有关规定，现将中国文联文艺志愿服务中心2025年度部门决算予以公示。</p><p>公示时间为2026年2月1日至2月7日，如有异议，请在公示期内向中国文联文艺志愿服务中心反映。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (26, '关于征集文艺志愿服务优秀案例的通知', 5, '关于征集文艺志愿服务优秀案例的通知，征集文艺志愿服务优秀案例。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/微信截图_20250127152109_20250127152122A187.png', 'upload', '<p>为总结推广文艺志愿服务的成功经验，中国文艺志愿者协会决定开展文艺志愿服务优秀案例征集活动。</p><p>征集截止时间为2026年3月31日，欢迎各单位和个人积极投稿。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (27, '全国文艺志愿服务联动活动启动仪式在京举行', 7, '全国文艺志愿服务联动活动启动仪式在京举行，推动全国文艺志愿服务协同发展。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/12/30/mmexport1767076004004_20251230142654A441.jpg', 'upload', '<p>全国文艺志愿服务联动活动启动仪式在京举行，推动全国文艺志愿服务协同发展。启动仪式上，中国文艺志愿者协会与各省市文艺志愿者协会签订了合作协议，建立了全国文艺志愿服务联动机制。</p><p>通过联动机制，各地文艺志愿服务资源将得到有效整合，形成工作合力，推动文艺志愿服务事业高质量发展。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (28, '京津冀文艺志愿服务联盟成立', 7, '京津冀文艺志愿服务联盟成立，推动京津冀地区文艺志愿服务协同发展。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100209A005_20240103145859A047.png', 'upload', '<p>京津冀文艺志愿服务联盟成立，推动京津冀地区文艺志愿服务协同发展。联盟由北京、天津、河北三地的文艺志愿者协会共同发起成立，旨在加强区域合作，实现资源共享。</p><p>联盟将定期开展联合活动，共同打造文艺志愿服务品牌，为京津冀协同发展贡献力量。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (29, '长三角文艺志愿服务交流会在上海举行', 7, '长三角文艺志愿服务交流会在上海举行，交流文艺志愿服务工作经验。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100840A009 (1)_20240103145523A040.png', 'upload', '<p>长三角文艺志愿服务交流会在上海举行，交流文艺志愿服务工作经验。来自上海、江苏、浙江、安徽四地的文艺志愿者代表参加了交流会，分享了各自的工作经验和成功做法。</p><p>通过交流，各地文艺志愿者互相学习、取长补短，为推动长三角地区文艺志愿服务协同发展奠定了基础。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (30, '粤港澳大湾区文艺志愿服务合作框架协议签署', 7, '粤港澳大湾区文艺志愿服务合作框架协议签署，推动大湾区文艺志愿服务合作。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>粤港澳大湾区文艺志愿服务合作框架协议签署，推动大湾区文艺志愿服务合作。中国文艺志愿者协会与粤港澳大湾区各城市文艺志愿者协会签署了合作框架协议，建立了长期合作机制。</p><p>根据协议，各方将在文艺志愿服务活动、人才培养、品牌建设等方面开展深度合作，共同推动大湾区文艺志愿服务事业发展。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (31, '全国文艺志愿服务工作推进会召开', 7, '全国文艺志愿服务工作推进会召开，部署全国文艺志愿服务工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/03/26/换届_20240326194203A028.png', 'upload', '<p>全国文艺志愿服务工作推进会召开，部署全国文艺志愿服务工作。会议总结了过去一年全国文艺志愿服务工作取得的成绩，分析了当前面临的形势和任务，部署了新一年的重点工作。</p><p>会议强调，要进一步加强武汉联动，形成工作合力，推动文艺志愿服务事业再上新台阶。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-08 14:55:20.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (22, '中国文联文艺志愿服务中心2026年度部门预算公示', 22, '中国文联文艺志愿服务中心2026年度部门预算公示，公开部门预算信息。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210255A439.png', 'upload', '<p>根据《中华人民共和国预算法》等有关规定，现将中国文联文艺志愿服务中心2026年度部门预算予以公示。</p><p>公示时间为2026年2月7日至2月13日，如有异议，请在公示期内向中国文联文艺志愿服务中心反映。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-14 12:03:05.834995', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (23, '关于举办2026年文艺志愿者培训班的通知', 22, '关于举办2026年文艺志愿者培训班的通知，培训文艺志愿者专业技能。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/11/29/要闻_20251129210446A440.png', 'upload', '<p>为提高文艺志愿者的专业水平和服务能力，中国文艺志愿者协会决定举办2026年文艺志愿者培训班。</p><p>培训时间为2026年3月15日至3月20日，培训地点为北京，欢迎广大文艺志愿者报名参加。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-14 12:03:05.834995', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (24, '关于开展2026年度文艺志愿服务先进典型推荐工作的通知', 22, '关于开展2026年度文艺志愿服务先进典型推荐工作的通知，推荐优秀文艺志愿者。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>为表彰先进、树立典型，中国文艺志愿者协会决定开展2026年度文艺志愿服务先进典型推荐工作。</p><p>推荐截止时间为2026年4月30日，请各单位认真组织推荐工作。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-14 12:03:05.834995', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (25, '中国文联文艺志愿服务中心2025年度部门决算公示', 22, '中国文联文艺志愿服务中心2025年度部门决算公示，公开部门决算信息。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527094917_20250527094929A372.png', 'upload', '<p>根据《中华人民共和国预算法》等有关规定，现将中国文联文艺志愿服务中心2025年度部门决算予以公示。</p><p>公示时间为2026年2月1日至2月7日，如有异议，请在公示期内向中国文联文艺志愿服务中心反映。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-14 12:03:05.834995', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (26, '关于征集文艺志愿服务优秀案例的通知', 22, '关于征集文艺志愿服务优秀案例的通知，征集文艺志愿服务优秀案例。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/微信截图_20250127152109_20250127152122A187.png', 'upload', '<p>为总结推广文艺志愿服务的成功经验，中国文艺志愿者协会决定开展文艺志愿服务优秀案例征集活动。</p><p>征集截止时间为2026年3月31日，欢迎各单位和个人积极投稿。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424296', 'admin', '2026-02-14 12:03:05.834995', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (27, '全国文艺志愿服务联动活动启动仪式在京举行', 23, '全国文艺志愿服务联动活动启动仪式在京举行，推动全国文艺志愿服务协同发展。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/12/30/mmexport1767076004004_20251230142654A441.jpg', 'upload', '<p>全国文艺志愿服务联动活动启动仪式在京举行，推动全国文艺志愿服务协同发展。启动仪式上，中国文艺志愿者协会与各省市文艺志愿者协会签订了合作协议，建立了全国文艺志愿服务联动机制。</p><p>通过联动机制，各地文艺志愿服务资源将得到有效整合，形成工作合力，推动文艺志愿服务事业高质量发展。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-14 12:03:05.836042', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (28, '京津冀文艺志愿服务联盟成立', 23, '京津冀文艺志愿服务联盟成立，推动京津冀地区文艺志愿服务协同发展。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100209A005_20240103145859A047.png', 'upload', '<p>京津冀文艺志愿服务联盟成立，推动京津冀地区文艺志愿服务协同发展。联盟由北京、天津、河北三地的文艺志愿者协会共同发起成立，旨在加强区域合作，实现资源共享。</p><p>联盟将定期开展联合活动，共同打造文艺志愿服务品牌，为京津冀协同发展贡献力量。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-14 12:03:05.836042', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (29, '长三角文艺志愿服务交流会在上海举行', 23, '长三角文艺志愿服务交流会在上海举行，交流文艺志愿服务工作经验。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100840A009 (1)_20240103145523A040.png', 'upload', '<p>长三角文艺志愿服务交流会在上海举行，交流文艺志愿服务工作经验。来自上海、江苏、浙江、安徽四地的文艺志愿者代表参加了交流会，分享了各自的工作经验和成功做法。</p><p>通过交流，各地文艺志愿者互相学习、取长补短，为推动长三角地区文艺志愿服务协同发展奠定了基础。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-14 12:03:05.836042', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (30, '粤港澳大湾区文艺志愿服务合作框架协议签署', 23, '粤港澳大湾区文艺志愿服务合作框架协议签署，推动大湾区文艺志愿服务合作。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/01/27/640_20250127152953A190.jpg', 'upload', '<p>粤港澳大湾区文艺志愿服务合作框架协议签署，推动大湾区文艺志愿服务合作。中国文艺志愿者协会与粤港澳大湾区各城市文艺志愿者协会签署了合作框架协议，建立了长期合作机制。</p><p>根据协议，各方将在文艺志愿服务活动、人才培养、品牌建设等方面开展深度合作，共同推动大湾区文艺志愿服务事业发展。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-14 12:03:05.836042', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (31, '全国文艺志愿服务工作推进会召开', 23, '全国文艺志愿服务工作推进会召开，部署全国文艺志愿服务工作。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/03/26/换届_20240326194203A028.png', 'upload', '<p>全国文艺志愿服务工作推进会召开，部署全国文艺志愿服务工作。会议总结了过去一年全国文艺志愿服务工作取得的成绩，分析了当前面临的形势和任务，部署了新一年的重点工作。</p><p>会议强调，要进一步加强全国联动，形成工作合力，推动文艺志愿服务事业再上新台阶。</p>', NULL, NULL, '2026-02-08 14:55:20', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.424709', 'admin', '2026-02-14 12:03:05.836042', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:16', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (32, '学习贯彻党的二十届三中全会精神专题报道（一）', 6, '学习贯彻党的二十届三中全会精神专题报道（一），深入解读全会精神。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100743A007_20240103145744A044.png', 'upload', '<p>学习贯彻党的二十届三中全会精神专题报道（一），深入解读全会精神。党的二十届三中全会是在全面建设社会主义现代化国家新征程关键时刻召开的一次重要会议。</p><p>全会审议通过的《中共中央关于深化文化体制改革推动社会主义文化繁荣发展的决定》，为新时代文艺志愿服务工作指明了方向。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.425050', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (33, '与人民同行——文艺志愿服务在行动', 6, '与人民同行——文艺志愿服务在行动，展现文艺志愿者深入基层服务群众的生动实践。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100333A006_20240103145721A043.png', 'upload', '<p>与人民同行——文艺志愿服务在行动，展现文艺志愿者深入基层服务群众的生动实践。文艺志愿者们走进社区、乡村、学校、企业，为群众送去文艺演出和文化服务。</p><p>他们用实际行动践行了\"以人民为中心\"的工作导向，展现了新时代文艺工作者的良好风貌。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.425050', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (34, '时代风尚——学雷锋文艺志愿服务先进典型事迹展播', 6, '时代风尚——学雷锋文艺志愿服务先进典型事迹展播，宣传优秀文艺志愿者的先进事迹。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/12/30/mmexport1767076004004_20251230142654A441.jpg', 'upload', '<p>时代风尚——学雷锋文艺志愿服务先进典型事迹展播，宣传优秀文艺志愿者的先进事迹。这些先进典型来自全国各地，他们用自己的专业特长，为基层群众送去丰富的文化食粮。</p><p>他们的无私奉献精神，激励着更多的人加入到文艺志愿服务的行列中来。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.425050', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
@@ -170,12 +168,12 @@ INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cov
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (47, '百花迎春——中国文学艺术界2025春节大联欢精彩回顾', 11, '百花迎春——中国文学艺术界2025春节大联欢精彩回顾，回顾精彩瞬间。', 'https://www.wyzyz.org/claav-api/profile/upload/2025/05/27/微信截图_20250527095422_20250527095430A374.png', 'upload', '<p>百花迎春——中国文学艺术界2025年\"百花迎春\"大联欢在北京举行，全国文艺工作者齐聚一堂。</p><p>大联欢汇集了歌曲、舞蹈、戏曲、相声等多种艺术形式，为观众呈现了一场精彩的文化盛宴。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.426080', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (48, '百花迎春——中国文学艺术界2024春节大联欢精彩回顾', 11, '百花迎春——中国文学艺术界2024春节大联欢精彩回顾，回顾精彩瞬间。', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20240103100743A007_20240103145744A044.png', 'upload', '<p>百花迎春——中国文学艺术界2024年\"百花迎春\"大联欢以\"共唱团圆家 百花再出发\"为主题。</p><p>大联欢展现了新时代文艺工作者的良好精神风貌，为全国人民送上了新春的祝福。</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 11:51:24.426080', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (49, '公告公示 1', 22, '公告公示 1公告公示 1公告公示 1', '/public/1225_20240105161435A007.jpg_1770525962704.jpeg', 'upload', '<p>公告公示 1公告公示 1公告公示 1公告公示 1公告公示 1公告公示 1公告公示 1公告公示 1</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 12:46:14.044216', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (50, '要闻动态 1', 18, '要闻动态 1要闻动态 1要闻动态 1', '/public/660_20250407164737A195.jpg_1770527390616.jpeg', 'upload', '<p>要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1<img src=\"/public/%E8%A6%81%E9%97%BB_20251129210255A439.png_1770535507661.png\" alt=\"/public/要闻_20251129210255A439.png_1770535507661.png\" data-href=\"/public/%E8%A6%81%E9%97%BB_20251129210255A439.png_1770535507661.png\" style=\"\"/></p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:09:59.160254', 'admin', '2026-02-08 15:25:09.000000', '1', '0', '0', 26, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (50, '要闻动态 1', 18, '要闻动态 1要闻动态 1要闻动态 1', '/public/640_20250127152953A190.jpg_1771049395678.jpeg', 'upload', '<p>要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1<img src=\"/public/%E8%A6%81%E9%97%BB_20251129210255A439.png_1770535507661.png\" alt=\"/public/要闻_20251129210255A439.png_1770535507661.png\" data-href=\"/public/要闻_20251129210255A439.png_1770535507661.png\" style=\"\"/></p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:09:59.160254', 'admin', '2026-02-14 14:09:56.000000', '1', '0', '0', 26, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (51, '党建工作 1', 19, '要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1', NULL, 'upload', '<p>要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1要闻动态 1</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:10:11.509820', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'link', 'https://www.wyzyz.org/home', '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (52, '品牌活动 111', 20, NULL, '/public/650_20250407164124A194.jpg_1770527431327.jpeg', 'upload', '<p>品牌活动 111品牌活动 111品牌活动 111品牌活动 111品牌活动 111品牌活动 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:10:37.063125', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (52, '品牌活动 111', 20, NULL, '/public/1225_20240105161435A007.jpg_1771051200628.jpeg', 'upload', '<p>品牌活动 111品牌活动 111品牌活动 111品牌活动 111品牌活动 111品牌活动 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:10:37.063125', 'admin', '2026-02-14 14:40:01.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (53, '表彰激励 111', 21, '表彰激励 111表彰激励 111', '/public/640 (1)_20240326195455A031.jpg_1770527447048.jpeg', 'upload', '<p>表彰激励 111表彰激励 111表彰激励 111表彰激励 111表彰激励 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:10:51.327101', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (54, '武汉联动 111', 23, '武汉联动 111武汉联动 111武汉联动 111', '/public/1225-_20240105162138A010.jpg_1770527473068.jpeg', 'upload', '<p>武汉联动 111武汉联动 111武汉联动 111武汉联动 111武汉联动 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:11:15.134935', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
-INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (55, '资讯 111', 18, '资讯 111', '/public/1225-_20240105162138A010.jpg_1770528107773.jpeg', 'upload', '<p>资讯 111资讯 111资讯 111资讯 111资讯 111资讯 111资讯 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:21:52.421317', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', 27, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (54, '全国联动 111', 23, '全国联动 111全国联动 111全国联动 111', '/public/1225-_20240105162138A010.jpg_1770527473068.jpeg', 'upload', '<p>全国联动 111全国联动 111全国联动 111全国联动 111全国联动 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:11:15.134935', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
+INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (55, '资讯 111', 18, '资讯 111', '/public/1225_20240105161435A007.jpg_1771051176553.jpeg', 'upload', '<p>资讯 111资讯 111资讯 111资讯 111资讯 111资讯 111资讯 111</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:21:52.421317', 'admin', '2026-02-14 14:39:38.000000', '1', '0', '0', 27, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (56, '资讯 222', 18, '资讯 222资讯 222', '/public/640 (1)_20240326195455A031.jpg_1770528201136.jpeg', 'upload', '<p>资讯 222资讯 222资讯 222资讯 222资讯 222资讯 222资讯 222资讯 222资讯 222资讯 222</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 13:23:30.393611', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', 27, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (57, '这些 333', 18, NULL, '', 'upload', NULL, NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 14:12:08.240713', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', 27, 'link', 'https://www.baidu.com/', '1', NULL, '2026-02-08 14:55:07', 'admin');
 INSERT INTO `cms_article` (`article_id`, `title`, `category_id`, `summary`, `cover_image`, `cover_image_source_type`, `content`, `source`, `author`, `publish_time`, `open_type`, `view_count`, `seo_title`, `seo_keywords`, `seo_description`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `is_top`, `del_flag`, `sub_category_id`, `content_type`, `external_link`, `audit_status`, `audit_reason`, `audit_time`, `audit_by`) VALUES (60, '111', 6, '222', '/public/20231017112056A013_20240103101656A013_20240103145652A042.png_1770532929027.png', 'upload', '<p>333</p>', NULL, NULL, '2026-02-08 14:55:10', 'current', 0, NULL, NULL, NULL, 'admin', '2026-02-08 14:42:11.064372', 'admin', '2026-02-08 14:55:09.000000', '1', '0', '0', NULL, 'editor', NULL, '1', NULL, '2026-02-08 14:55:07', 'admin');
@@ -188,19 +186,19 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_banner`;
 CREATE TABLE `cms_banner` (
   `banner_id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) DEFAULT NULL COMMENT '标题',
-  `position` varchar(50) NOT NULL DEFAULT 'home' COMMENT '位置：home首页 focus首页焦点 right_top右侧顶部 right_platform右侧平台',
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '标题',
+  `position` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'home' COMMENT '位置：home首页 focus首页焦点 right_top右侧顶部 right_platform右侧平台',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `image` varchar(500) NOT NULL COMMENT '图片',
-  `link_url` varchar(500) DEFAULT NULL COMMENT '链接地址',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`banner_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `image` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '图片',
+  `link_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '链接地址',
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`banner_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_banner
@@ -217,40 +215,40 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_category`;
 CREATE TABLE `cms_category` (
   `category_id` int NOT NULL AUTO_INCREMENT,
-  `category_name` varchar(50) NOT NULL COMMENT '分类名称',
-  `category_code` varchar(50) NOT NULL COMMENT '分类编码',
+  `category_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '分类名称',
+  `category_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '分类编码',
   `parent_id` int NOT NULL DEFAULT '0' COMMENT '父分类ID',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `icon` varchar(100) DEFAULT NULL COMMENT '图标',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `icon` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '图标',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`category_id`),
-  UNIQUE KEY `IDX_e1d6b65f558cf996c05d98b356` (`category_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`category_id`) USING BTREE,
+  UNIQUE KEY `IDX_e1d6b65f558cf996c05d98b356` (`category_code`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_category
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (3, '品牌活动', 'activity', 0, 3, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-08 11:51:24.416711', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (4, '表彰激励', 'honor', 0, 4, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-08 11:51:24.416711', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (6, '专题', 'special', 0, 6, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-08 11:51:24.416711', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (8, '学习贯彻党的二十届三中全会精神', 'special_1', 6, 1, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-08 11:51:24.417199', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (9, '与人民同行', 'special_2', 6, 2, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-08 11:51:24.417199', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (10, '时代风尚', 'special_3', 6, 3, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-08 11:51:24.417199', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (11, '百花迎春', 'special_4', 6, 4, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-08 11:51:24.417199', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (18, '要闻动态', 'news', 0, 1, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (19, '党建工作', 'party', 0, 2, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (20, '品牌活动', 'activities', 0, 3, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (21, '表彰激励', 'awards', 0, 4, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (22, '公告公示', 'notice', 0, 5, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (23, '武汉联动', 'cooperation', 0, 6, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (26, '要闻', 'news_important', 18, 1, NULL, 'admin', '2026-02-08 13:21:11.000000', 'admin', '2026-02-08 13:21:11.000000', '1', '0');
-INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (27, '资讯', 'news_info', 18, 2, NULL, 'admin', '2026-02-08 13:21:11.000000', 'admin', '2026-02-08 13:21:11.000000', '1', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (3, '品牌活动', 'activity', 0, 3, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (4, '表彰激励', 'honor', 0, 4, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (6, '专题', 'special', 0, 6, NULL, 'admin', '2026-02-08 11:51:24.416711', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (8, '学习贯彻党的二十届三中全会精神', 'special_1', 6, 1, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (9, '与人民同行', 'special_2', 6, 2, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (10, '时代风尚', 'special_3', 6, 3, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (11, '百花迎春', 'special_4', 6, 4, NULL, 'admin', '2026-02-08 11:51:24.417199', '', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (18, '要闻动态', 'news', 0, 1, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (19, '党建工作', 'party', 0, 2, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (20, '品牌活动', 'activities', 0, 3, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (21, '表彰激励', 'awards', 0, 4, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (22, '公告公示', 'notice', 0, 5, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (23, '全国联动', 'cooperation', 0, 6, NULL, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (26, '要闻', 'news_important', 18, 1, NULL, 'admin', '2026-02-08 13:21:11.000000', 'admin', '2026-02-14 15:07:16.000000', '0', '0');
+INSERT INTO `cms_category` (`category_id`, `category_name`, `category_code`, `parent_id`, `sort_order`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (27, '资讯', 'news_info', 18, 2, NULL, 'admin', '2026-02-08 13:21:11.000000', 'admin', '2026-02-14 15:07:33.065775', '0', '0');
 COMMIT;
 
 -- ----------------------------
@@ -259,28 +257,28 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_focus`;
 CREATE TABLE `cms_focus` (
   `focus_id` int NOT NULL AUTO_INCREMENT,
-  `focus_key` varchar(50) NOT NULL COMMENT '焦点图标识',
-  `focus_name` varchar(100) NOT NULL COMMENT '焦点图名称',
-  `image_url` varchar(500) NOT NULL COMMENT '图片URL',
-  `image_source_type` varchar(20) NOT NULL DEFAULT 'upload' COMMENT '图片来源类型：upload上传 link链接',
-  `link_type` varchar(20) NOT NULL DEFAULT 'external' COMMENT '链接类型：internal内部文章 external外部地址',
-  `link_value` varchar(500) DEFAULT NULL COMMENT '链接值（文章ID或外部URL）',
-  `open_type` varchar(20) NOT NULL DEFAULT 'new' COMMENT '打开方式：current当前页 new新标签页',
+  `focus_key` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '焦点图标识',
+  `focus_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '焦点图名称',
+  `image_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '图片URL',
+  `image_source_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'upload' COMMENT '图片来源类型：upload上传 link链接',
+  `link_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'external' COMMENT '链接类型：internal内部文章 external外部地址',
+  `link_value` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '链接值（文章ID或外部URL）',
+  `open_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'new' COMMENT '打开方式：current当前页 new新标签页',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `is_fixed` varchar(1) NOT NULL DEFAULT '1' COMMENT '是否固定：0否 1是（固定数据不可删除）',
-  PRIMARY KEY (`focus_id`),
-  UNIQUE KEY `IDX_c99b4facf1b215b049511fa1f3` (`focus_key`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `is_fixed` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '是否固定：0否 1是（固定数据不可删除）',
+  PRIMARY KEY (`focus_id`) USING BTREE,
+  UNIQUE KEY `IDX_c99b4facf1b215b049511fa1f3` (`focus_key`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_focus
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_focus` (`focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`) VALUES (1, 'focus_big', '焦点大图', '/public/640_20250127152953A190.jpg_1770525831667.jpeg', 'upload', 'external', '#', 'new', 1, 'admin', '2026-02-08 11:51:24.417869', '1', '2026-02-08 12:43:52.000000', '1');
+INSERT INTO `cms_focus` (`focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`) VALUES (1, 'focus_big', '焦点大图', '/public/微信图片_20251229093131_42_2.png_1770703894550.png', 'upload', 'external', '#', 'new', 1, 'admin', '2026-02-08 11:51:24.417869', '1', '2026-02-10 14:11:35.000000', '1');
 INSERT INTO `cms_focus` (`focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`) VALUES (2, 'focus_small_1', '焦点小图1', '/public/1225_20240105161435A007.jpg_1770525837910.jpeg', 'upload', 'external', '#', 'new', 2, 'admin', '2026-02-08 11:51:24.417869', '1', '2026-02-08 12:43:58.000000', '1');
 INSERT INTO `cms_focus` (`focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`) VALUES (3, 'focus_small_2', '焦点小图2', '/public/35_20240326192614A018.png_1770536340470.png', 'upload', 'external', 'https://www.baidu.com', 'new', 3, 'admin', '2026-02-08 11:51:24.417869', '1', '2026-02-08 15:39:13.000000', '1');
 INSERT INTO `cms_focus` (`focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`) VALUES (4, 'focus_small_3', '焦点小图3', '/public/微信截图_20250127152457_20250127152507A188.png_1770536361972.png', 'upload', 'external', 'https://www.wyzyz.org/home', 'new', 4, 'admin', '2026-02-08 11:51:24.417869', '1', '2026-02-08 15:39:40.000000', '1');
@@ -296,18 +294,18 @@ DROP TABLE IF EXISTS `cms_focus_history`;
 CREATE TABLE `cms_focus_history` (
   `history_id` int NOT NULL AUTO_INCREMENT,
   `focus_id` int NOT NULL COMMENT '关联的焦点图ID',
-  `focus_key` varchar(50) NOT NULL COMMENT '焦点图标识',
-  `focus_name` varchar(100) NOT NULL COMMENT '焦点图名称',
-  `image_url` varchar(500) NOT NULL COMMENT '图片URL',
-  `image_source_type` varchar(20) NOT NULL DEFAULT 'upload' COMMENT '图片来源类型',
-  `link_type` varchar(20) NOT NULL DEFAULT 'external' COMMENT '链接类型',
-  `link_value` varchar(500) DEFAULT NULL COMMENT '链接值',
-  `open_type` varchar(20) NOT NULL DEFAULT 'new' COMMENT '打开方式',
-  `remark` varchar(200) DEFAULT NULL COMMENT '修改备注',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '修改人',
+  `focus_key` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '焦点图标识',
+  `focus_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '焦点图名称',
+  `image_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '图片URL',
+  `image_source_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'upload' COMMENT '图片来源类型',
+  `link_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'external' COMMENT '链接类型',
+  `link_value` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '链接值',
+  `open_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'new' COMMENT '打开方式',
+  `remark` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '修改备注',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '修改人',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '修改时间',
-  PRIMARY KEY (`history_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`history_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_focus_history
@@ -320,6 +318,34 @@ INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_n
 INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `remark`, `create_by`, `create_time`) VALUES (5, 5, 'focus_banner', '焦点下Banner图', '/origin-html/中国文艺志愿者-首页_files/微信截图_20250527095422_20250527095430A374.png', 'upload', 'external', '#', 'new', '自动保存', '1', '2026-02-08 15:39:53.547830');
 INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `remark`, `create_by`, `create_time`) VALUES (6, 6, 'notice_banner', '公告上方焦点图', '/origin-html/中国文艺志愿者-首页_files/1012海报_20240326194759A029.png', 'upload', 'external', '#', 'new', '自动保存', '1', '2026-02-08 15:40:08.916303');
 INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `remark`, `create_by`, `create_time`) VALUES (7, 7, 'overview_banner', '协会概况下方焦点图', '/origin-html/中国文艺志愿者-首页_files/微信截图_20250128134002_20250128134020A192.png', 'upload', 'external', '#', 'new', '自动保存', '1', '2026-02-08 15:40:18.736680');
+INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `remark`, `create_by`, `create_time`) VALUES (8, 1, 'focus_big', '焦点大图', '/public/640_20250127152953A190.jpg_1770525831667.jpeg', 'upload', 'external', '#', 'new', '自动保存', '1', '2026-02-08 20:19:55.439139');
+INSERT INTO `cms_focus_history` (`history_id`, `focus_id`, `focus_key`, `focus_name`, `image_url`, `image_source_type`, `link_type`, `link_value`, `open_type`, `remark`, `create_by`, `create_time`) VALUES (9, 1, 'focus_big', '焦点大图', '/public/vite.png_1770553194062.png', 'upload', 'external', '#', 'new', '自动保存', '1', '2026-02-10 14:11:35.950416');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for cms_footer_link
+-- ----------------------------
+DROP TABLE IF EXISTS `cms_footer_link`;
+CREATE TABLE `cms_footer_link` (
+  `link_id` int NOT NULL AUTO_INCREMENT,
+  `link_name` varchar(100) NOT NULL COMMENT '链接名称',
+  `link_url` varchar(255) NOT NULL COMMENT '链接地址',
+  `link_type` varchar(20) NOT NULL DEFAULT 'text' COMMENT '链接类型：text文本链接 button按钮',
+  `group_name` varchar(50) NOT NULL DEFAULT 'bottom' COMMENT '分组名称：bottom底部链接 contact联系方式',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
+  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
+  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
+  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`link_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of cms_footer_link
+-- ----------------------------
+BEGIN;
 COMMIT;
 
 -- ----------------------------
@@ -328,38 +354,38 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_link`;
 CREATE TABLE `cms_link` (
   `link_id` int NOT NULL AUTO_INCREMENT,
-  `link_name` varchar(100) NOT NULL COMMENT '链接名称',
-  `link_url` varchar(255) NOT NULL COMMENT '链接地址',
-  `link_logo` varchar(255) DEFAULT NULL COMMENT '链接Logo',
+  `link_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '链接名称',
+  `link_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '链接地址',
+  `link_logo` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '链接Logo',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `link_type` varchar(1) NOT NULL DEFAULT '0' COMMENT '链接类型：0普通链接 1全国分会',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`link_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `link_type` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '链接类型：0普通链接 1全国分会',
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`link_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_link
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (1, '中国文联 111', 'https://www.cflac.org.cn/', NULL, 1, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-08 15:50:00.000000', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (2, '中国作协', 'https://www.chinawriter.com.cn/', NULL, 2, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (3, '中国剧协', 'https://www.chinatheatre.org.cn/', NULL, 3, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (4, '中国影协', 'http://www.cfa1949.com/', NULL, 4, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (5, '中国音协', 'https://www.chnmusic.org/', NULL, 5, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (6, '中国美协', 'https://www.caanet.org.cn/', NULL, 6, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (7, '中国曲协', 'http://www.zhongguoyi.cn/', NULL, 7, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (8, '中国舞协', 'https://www.chinadance.org/', NULL, 8, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (9, '中国民协', 'http://www.cflas.com.cn/', NULL, 9, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (10, '中国摄协 111', 'https://www.chpanet.org.cn/', NULL, 10, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-08 12:44:05.000000', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (11, '中国书协', 'http://www.chca1981.org.cn/', NULL, 11, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (12, '中国杂协', 'http://www.zgmx.org/', NULL, 12, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (13, '中国视协', 'http://www.ctaa.org.cn/', NULL, 13, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
-INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (14, '中国评协', 'http://www.zgpjxh.org/', NULL, 14, 'admin', '2026-02-08 11:51:24.419871', '', '2026-02-08 11:51:24.419871', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (1, '武汉文联', 'https://www.cflac.org.cn/', NULL, 1, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:23:27.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (2, '武汉作协', 'https://www.chinawriter.com.cn/', NULL, 2, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:23:41.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (3, '武汉剧协', 'https://www.chinatheatre.org.cn/', NULL, 3, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:23:46.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (4, '武汉影协', 'http://www.cfa1949.com/', NULL, 4, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:23:52.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (5, '武汉音协', 'https://www.chnmusic.org/', NULL, 5, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:23:59.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (6, '武汉美协', 'https://www.caanet.org.cn/', NULL, 6, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:24:13.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (7, '武汉曲协', 'http://www.zhongguoyi.cn/', NULL, 7, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:24:18.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (8, '武汉舞协', 'https://www.chinadance.org/', NULL, 8, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:24:25.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (9, '武汉民协', 'http://www.cflas.com.cn/', NULL, 9, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:24:31.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (10, '武汉摄协', 'https://www.chpanet.org.cn/', NULL, 10, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:24:45.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (11, '武汉书协', 'http://www.chca1981.org.cn/', NULL, 11, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:40:08.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (12, '武汉杂协', 'http://www.zgmx.org/', NULL, 12, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:40:15.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (13, '武汉视协', 'http://www.ctaa.org.cn/', NULL, 13, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:40:19.000000', '0', '1', '0');
+INSERT INTO `cms_link` (`link_id`, `link_name`, `link_url`, `link_logo`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `link_type`, `status`, `del_flag`) VALUES (14, '武汉评协', 'http://www.zgpjxh.org/', NULL, 14, 'admin', '2026-02-08 11:51:24.419871', 'admin', '2026-02-10 23:40:22.000000', '0', '1', '0');
 COMMIT;
 
 -- ----------------------------
@@ -368,20 +394,20 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_navigation`;
 CREATE TABLE `cms_navigation` (
   `nav_id` int NOT NULL AUTO_INCREMENT,
-  `nav_name` varchar(50) NOT NULL COMMENT '导航名称',
-  `nav_path` varchar(200) NOT NULL COMMENT '导航路径/路由',
-  `nav_type` varchar(20) NOT NULL DEFAULT 'internal' COMMENT '导航类型：internal内部 external外部',
-  `nav_target` varchar(20) NOT NULL DEFAULT '_self' COMMENT '打开方式：_self当前页 _blank新标签页',
+  `nav_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '导航名称',
+  `nav_path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '导航路径/路由',
+  `nav_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'internal' COMMENT '导航类型：internal内部 external外部',
+  `nav_target` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '_self' COMMENT '打开方式：_self当前页 _blank新标签页',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `is_fixed` varchar(1) NOT NULL DEFAULT '0' COMMENT '是否固定：0否 1是（不可编辑删除）',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`nav_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `is_fixed` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否固定：0否 1是（不可编辑删除）',
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`nav_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_navigation
@@ -395,8 +421,8 @@ INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav
 INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (6, '表彰激励', '/awards', 'internal', '_self', 6, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '0', '1', '0');
 INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (7, '公告公示', '/announcements', 'internal', '_self', 7, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '0', '1', '0');
 INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (8, '专题', '/topics', 'internal', '_self', 8, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '0', '1', '0');
-INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (9, '武汉联动', '/cooperation', 'internal', '_self', 9, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '0', '1', '0');
-INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (10, '智慧平台', 'https://zg.wyzyz.org', 'external', '_blank', 10, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-08 12:21:05.000000', '0', '1', '0');
+INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (9, '武汉联动', '/cooperation', 'internal', '_self', 9, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-10 23:00:46.000000', '0', '1', '0');
+INSERT INTO `cms_navigation` (`nav_id`, `nav_name`, `nav_path`, `nav_type`, `nav_target`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `is_fixed`, `status`, `del_flag`) VALUES (10, '智慧平台', '/volunteer', 'internal', '_self', 10, 'admin', '2026-02-08 12:21:05.000000', 'admin', '2026-02-14 13:44:19.000000', '0', '1', '0');
 COMMIT;
 
 -- ----------------------------
@@ -405,19 +431,19 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_notice`;
 CREATE TABLE `cms_notice` (
   `notice_id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) NOT NULL COMMENT '公告标题',
-  `content` text COMMENT '公告内容',
-  `notice_type` varchar(20) NOT NULL DEFAULT 'notice' COMMENT '公告类型：notice公告 announcement公示',
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '公告标题',
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '公告内容',
+  `notice_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'notice' COMMENT '公告类型：notice公告 announcement公示',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '0' COMMENT '状态：0正常 1关闭',
-  `is_top` varchar(1) NOT NULL DEFAULT '0' COMMENT '是否置顶：0否 1是',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`notice_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态：0正常 1关闭',
+  `is_top` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否置顶：0否 1是',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`notice_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_notice
@@ -436,16 +462,16 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_page`;
 CREATE TABLE `cms_page` (
   `page_id` int NOT NULL AUTO_INCREMENT,
-  `page_key` varchar(50) NOT NULL COMMENT '页面标识',
-  `page_name` varchar(100) NOT NULL COMMENT '页面名称',
-  `content` longtext COMMENT '内容',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `page_key` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '页面标识',
+  `page_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '页面名称',
+  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '内容',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  PRIMARY KEY (`page_id`),
-  UNIQUE KEY `IDX_9f801666121a08845c966dc97a` (`page_key`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`page_id`) USING BTREE,
+  UNIQUE KEY `IDX_9f801666121a08845c966dc97a` (`page_key`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_page
@@ -464,26 +490,52 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_quick_link`;
 CREATE TABLE `cms_quick_link` (
   `link_id` int NOT NULL AUTO_INCREMENT,
-  `link_name` varchar(100) NOT NULL COMMENT '链接名称',
-  `link_url` varchar(255) NOT NULL COMMENT '链接地址',
-  `link_position` varchar(50) NOT NULL COMMENT '链接位置：top顶部 sidebar侧边栏',
+  `link_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '链接名称',
+  `link_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '链接地址',
+  `link_position` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '链接位置：top顶部 sidebar侧边栏',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`link_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`link_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_quick_link
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (1, '中国文艺网', 'http://www.cflac.org.cn/', 'top', 1, 'admin', '2026-02-08 11:51:24.419532', '', '2026-02-08 11:51:24.419532', '1', '0');
-INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (2, '中国文联', 'http://www.cflac.org.cn/', 'top', 2, 'admin', '2026-02-08 11:51:24.419532', '', '2026-02-08 11:51:24.419532', '1', '0');
-INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (3, '中国文艺志愿服务智慧平台', 'https://zyfw.wenlian.com/', 'sidebar', 1, 'admin', '2026-02-08 11:51:24.419532', '', '2026-02-08 11:51:24.419532', '1', '0');
+INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (1, '中国文艺网', 'http://www.cflac.org.cn/', 'top', 1, 'admin', '2026-02-08 11:51:24.419532', 'admin', '2026-02-14 14:24:43.000000', '1', '1');
+INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (2, '中国文联', 'http://www.cflac.org.cn/', 'top', 2, 'admin', '2026-02-08 11:51:24.419532', 'admin', '2026-02-14 14:24:46.000000', '1', '1');
+INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (3, '中国文艺志愿服务智慧平台', 'https://zyfw.wenlian.com/', 'sidebar', 1, 'admin', '2026-02-08 11:51:24.419532', 'admin', '2026-02-14 14:24:45.000000', '1', '1');
+INSERT INTO `cms_quick_link` (`link_id`, `link_name`, `link_url`, `link_position`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`, `status`, `del_flag`) VALUES (4, '联系咨询', 'https://www.baidu.com', 'footer', 0, 'admin', '2026-02-14 14:24:21.685662', '', '2026-02-14 14:24:21.685662', '1', '0');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for cms_register_qrcode
+-- ----------------------------
+DROP TABLE IF EXISTS `cms_register_qrcode`;
+CREATE TABLE `cms_register_qrcode` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `qrcode_image` varchar(500) DEFAULT NULL COMMENT '二维码图片',
+  `background_color` varchar(20) NOT NULL DEFAULT '#c41e3a' COMMENT '背景颜色',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
+  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
+  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
+  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of cms_register_qrcode
+-- ----------------------------
+BEGIN;
+INSERT INTO `cms_register_qrcode` (`id`, `qrcode_image`, `background_color`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1, '', '#E43249', 1, '1', '', '2026-02-14 11:40:56.711720', '[object Object]', '2026-02-14 14:42:36.000000', '0');
 COMMIT;
 
 -- ----------------------------
@@ -492,33 +544,26 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_site_config`;
 CREATE TABLE `cms_site_config` (
   `config_id` int NOT NULL AUTO_INCREMENT,
-  `config_key` varchar(100) NOT NULL COMMENT '配置键',
-  `config_value` text COMMENT '配置值',
-  `config_name` varchar(200) NOT NULL COMMENT '配置名称',
-  `config_type` varchar(20) NOT NULL DEFAULT 'text' COMMENT '配置类型：text文本 textarea多行文本 rich富文本 image图片',
+  `config_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '配置键',
+  `config_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '配置值',
+  `config_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '配置名称',
+  `config_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'text' COMMENT '配置类型：text文本 textarea多行文本 rich富文本 image图片',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  PRIMARY KEY (`config_id`),
-  UNIQUE KEY `IDX_b1595a181be79088959e47d889` (`config_key`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`config_id`) USING BTREE,
+  UNIQUE KEY `IDX_b1595a181be79088959e47d889` (`config_key`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_site_config
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (1, 'site_icp', '京ICP备14001194号-1', 'ICP备案号', 'text', 1, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (2, 'site_police', '京公网安备11010502025171', '公安备案号', 'text', 2, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (3, 'site_copyright', '中国文艺志愿者协会 版权所有', '版权信息', 'text', 3, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (4, 'site_contact', '联系咨询', '联系咨询', 'text', 4, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (5, 'site_complaint', '投诉建议', '投诉建议', 'text', 5, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (6, 'site_forum', '文艺论坛', '文艺论坛', 'text', 6, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (7, 'site_department', '职能部门', '职能部门', 'text', 7, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (8, 'site_member', '团体会员', '团体会员', 'text', 8, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (9, 'site_organization', '组织机构', '组织机构', 'text', 9, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
-INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (10, 'site_qrcode', 'https://www.wyzyz.org/claav-api/profile/upload/2024/01/03/20231017112056A013_20240103101656A013_20240103145652A042.png', '公众号二维码', 'image', 10, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-08 11:51:24.417423');
+INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (1, 'site_icp', '京ICP备14001194号', 'ICP备案号', 'text', 1, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-14 15:01:36.000000');
+INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (2, 'site_police', '京公网安备1xxxx', '公安备案号', 'text', 2, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-14 14:59:39.000000');
+INSERT INTO `cms_site_config` (`config_id`, `config_key`, `config_value`, `config_name`, `config_type`, `sort_order`, `create_by`, `create_time`, `update_by`, `update_time`) VALUES (3, 'site_copyright', '武汉市江夏区文艺志愿者协会 版权所有', '版权信息', 'text', 3, 'admin', '2026-02-08 11:51:24.417423', '', '2026-02-14 15:01:29.000000');
 COMMIT;
 
 -- ----------------------------
@@ -527,18 +572,18 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_special`;
 CREATE TABLE `cms_special` (
   `special_id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(200) NOT NULL COMMENT '专题标题',
-  `cover_image` varchar(255) DEFAULT NULL COMMENT '封面图',
-  `description` varchar(500) DEFAULT NULL COMMENT '专题描述',
+  `title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '专题标题',
+  `cover_image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '封面图',
+  `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '专题描述',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`special_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`special_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_special
@@ -560,8 +605,8 @@ CREATE TABLE `cms_special_article` (
   `article_id` int NOT NULL COMMENT '文章ID',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
   `category_id` int DEFAULT NULL COMMENT '栏目ID',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_special_article
@@ -579,17 +624,17 @@ DROP TABLE IF EXISTS `cms_special_category`;
 CREATE TABLE `cms_special_category` (
   `category_id` int NOT NULL AUTO_INCREMENT,
   `special_id` int NOT NULL COMMENT '专题ID',
-  `category_name` varchar(100) NOT NULL COMMENT '栏目名称',
-  `category_code` varchar(50) NOT NULL COMMENT '栏目编码',
+  `category_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '栏目名称',
+  `category_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '栏目编码',
   `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
-  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`category_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `del_flag` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`category_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_special_category
@@ -614,15 +659,19 @@ CREATE TABLE `cms_statistics` (
   `special_uv` int NOT NULL DEFAULT '0',
   `other_pv` int NOT NULL DEFAULT '0',
   `other_uv` int NOT NULL DEFAULT '0',
-  PRIMARY KEY (`stat_id`),
-  KEY `IDX_646abe13de494fbfa2a1d870dd` (`stat_date`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`stat_id`) USING BTREE,
+  KEY `IDX_646abe13de494fbfa2a1d870dd` (`stat_date`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_statistics
 -- ----------------------------
 BEGIN;
-INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (1, '2026-02-08', 115, 0, 0, 0, 0, 0, 0, 0, 115, 0);
+INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (1, '2026-02-08', 194, 0, 0, 0, 0, 0, 0, 0, 194, 0);
+INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (2, '2026-02-10', 29, 0, 0, 0, 0, 0, 0, 0, 29, 0);
+INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (3, '2026-02-11', 6, 0, 0, 0, 0, 0, 0, 0, 6, 0);
+INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (4, '2026-02-13', 1, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+INSERT INTO `cms_statistics` (`stat_id`, `stat_date`, `total_pv`, `total_uv`, `article_pv`, `article_uv`, `home_pv`, `home_uv`, `special_pv`, `special_uv`, `other_pv`, `other_uv`) VALUES (5, '2026-02-14', 29, 0, 0, 0, 0, 0, 0, 0, 29, 0);
 COMMIT;
 
 -- ----------------------------
@@ -631,18 +680,18 @@ COMMIT;
 DROP TABLE IF EXISTS `cms_visit_log`;
 CREATE TABLE `cms_visit_log` (
   `log_id` int NOT NULL AUTO_INCREMENT,
-  `page_url` varchar(255) DEFAULT NULL,
-  `page_type` varchar(50) DEFAULT NULL,
+  `page_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `page_type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `ref_type_id` int DEFAULT NULL,
-  `ip_address` varchar(128) DEFAULT NULL,
-  `user_agent` varchar(500) DEFAULT NULL,
+  `ip_address` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `user_agent` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `visit_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  PRIMARY KEY (`log_id`),
-  KEY `IDX_2b0f918783569d08b923884931` (`page_url`),
-  KEY `IDX_4f7c3b0b38d31b5df150f64df4` (`page_type`),
-  KEY `IDX_2e6ffe78738d4defffb9c3de7b` (`ref_type_id`),
-  KEY `IDX_085a96e37b4316f92bec1d529e` (`visit_time`)
-) ENGINE=InnoDB AUTO_INCREMENT=120 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  PRIMARY KEY (`log_id`) USING BTREE,
+  KEY `IDX_2b0f918783569d08b923884931` (`page_url`) USING BTREE,
+  KEY `IDX_4f7c3b0b38d31b5df150f64df4` (`page_type`) USING BTREE,
+  KEY `IDX_2e6ffe78738d4defffb9c3de7b` (`ref_type_id`) USING BTREE,
+  KEY `IDX_085a96e37b4316f92bec1d529e` (`visit_time`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=264 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of cms_visit_log
@@ -767,6 +816,215 @@ INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `
 INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (117, NULL, NULL, NULL, NULL, NULL, '2026-02-08 15:52:38.591000');
 INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (118, NULL, NULL, NULL, NULL, NULL, '2026-02-08 15:56:25.393000');
 INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (119, NULL, NULL, NULL, NULL, NULL, '2026-02-08 16:01:00.662000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (120, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:14.705000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (121, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:23.212000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (122, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:28.516000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (123, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:33.172000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (124, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:35.769000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (125, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:17:42.606000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (126, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:18:14.383000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (127, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:18:19.622000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (128, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:18:21.745000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (129, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:18:27.206000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (130, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:20:00.690000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (131, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:14.750000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (132, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:18.207000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (133, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:24.030000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (134, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:45.458000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (135, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:48.190000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (136, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:48.347000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (137, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:48.515000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (138, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:48.674000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (139, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:48.838000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (140, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:52.081000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (141, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:24:55.962000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (142, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:25:04.971000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (143, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:25:08.372000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (144, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:25:52.986000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (145, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:25:56.907000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (146, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:25:59.866000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (147, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:26:04.104000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (148, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:26:14.318000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (149, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:26:17.544000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (150, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:26:29.180000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (151, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:28:03.618000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (152, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:28:05.522000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (153, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:28:28.507000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (154, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:31:18.942000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (155, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:31:23.030000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (156, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:31:29.848000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (157, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:33:30.206000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (158, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:28.518000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (159, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:29.259000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (160, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:32.575000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (161, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:32.637000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (162, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:36.238000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (163, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:40.569000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (164, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:34:44.826000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (165, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:36:21.486000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (166, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:36:22.164000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (167, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:37:19.022000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (168, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:37:20.756000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (169, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:37:22.169000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (170, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:37:24.309000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (171, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:38:50.139000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (172, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:38:53.277000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (173, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:44:36.494000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (174, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:44:39.377000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (175, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:44:59.328000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (176, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:45:02.361000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (177, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:47:43.582000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (178, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:47:46.379000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (179, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:48:02.200000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (180, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:48:12.159000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (181, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:48:20.741000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (182, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:48:21.538000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (183, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:49:37.222000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (184, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:50:10.700000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (185, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:50:17.966000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (186, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:50:57.490000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (187, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:54:06.793000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (188, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:56:26.388000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (189, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:56:29.307000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (190, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:56:31.349000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (191, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:56:41.768000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (192, NULL, NULL, NULL, NULL, NULL, '2026-02-08 20:57:21.463000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (193, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:02:15.958000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (194, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:02:17.497000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (195, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:02:19.132000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (196, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:02:28.232000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (197, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:02:30.782000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (198, NULL, NULL, NULL, NULL, NULL, '2026-02-08 21:11:12.987000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (199, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:15.852000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (200, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:18.510000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (201, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:21.001000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (202, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:23.401000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (203, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:28.072000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (204, NULL, NULL, NULL, NULL, NULL, '2026-02-10 13:37:44.064000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (205, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:05:12.758000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (206, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:09:38.571000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (207, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:09:59.885000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (208, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:11:18.052000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (209, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:11:39.073000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (210, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:12:34.942000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (211, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:15:11.106000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (212, NULL, NULL, NULL, NULL, NULL, '2026-02-10 14:17:19.525000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (213, NULL, NULL, NULL, NULL, NULL, '2026-02-10 22:54:36.124000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (214, NULL, NULL, NULL, NULL, NULL, '2026-02-10 22:55:06.946000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (215, NULL, NULL, NULL, NULL, NULL, '2026-02-10 22:57:56.427000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (216, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:00:50.915000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (217, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:01:54.772000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (218, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:02:41.785000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (219, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:02:42.699000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (220, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:02:49.008000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (221, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:02:57.984000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (222, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:03:08.694000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (223, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:06:02.089000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (224, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:16:46.788000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (225, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:16:50.901000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (226, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:21:42.106000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (227, NULL, NULL, NULL, NULL, NULL, '2026-02-10 23:28:34.878000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (228, NULL, NULL, NULL, NULL, NULL, '2026-02-11 11:40:19.583000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (229, NULL, NULL, NULL, NULL, NULL, '2026-02-11 13:59:54.755000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (230, NULL, NULL, NULL, NULL, NULL, '2026-02-11 14:01:23.922000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (231, NULL, NULL, NULL, NULL, NULL, '2026-02-11 14:02:31.480000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (232, NULL, NULL, NULL, NULL, NULL, '2026-02-11 14:02:49.055000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (233, NULL, NULL, NULL, NULL, NULL, '2026-02-11 14:04:52.089000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (234, NULL, NULL, NULL, NULL, NULL, '2026-02-13 21:45:07.157000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (235, NULL, NULL, NULL, NULL, NULL, '2026-02-14 12:16:19.290000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (236, NULL, NULL, NULL, NULL, NULL, '2026-02-14 12:17:52.278000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (237, NULL, NULL, NULL, NULL, NULL, '2026-02-14 12:25:58.913000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (238, NULL, NULL, NULL, NULL, NULL, '2026-02-14 12:27:40.920000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (239, NULL, NULL, NULL, NULL, NULL, '2026-02-14 12:27:51.349000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (240, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:00:50.130000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (241, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:05:41.759000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (242, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:09:38.518000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (243, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:09:58.770000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (244, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:10:11.657000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (245, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:10:15.880000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (246, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:11:45.228000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (247, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:11:53.190000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (248, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:12:04.467000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (249, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:14:23.482000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (250, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:16:35.640000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (251, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:17:23.752000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (252, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:19:00.937000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (253, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:23:14.379000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (254, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:23:19.914000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (255, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:24:24.079000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (256, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:24:31.266000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (257, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:27:07.423000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (258, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:50:57.507000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (259, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:59:16.787000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (260, NULL, NULL, NULL, NULL, NULL, '2026-02-14 14:59:42.674000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (261, NULL, NULL, NULL, NULL, NULL, '2026-02-14 15:00:44.088000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (262, NULL, NULL, NULL, NULL, NULL, '2026-02-14 15:01:18.664000');
+INSERT INTO `cms_visit_log` (`log_id`, `page_url`, `page_type`, `ref_type_id`, `ip_address`, `user_agent`, `visit_time`) VALUES (263, NULL, NULL, NULL, NULL, NULL, '2026-02-14 15:01:39.169000');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for cms_volunteer_star
+-- ----------------------------
+DROP TABLE IF EXISTS `cms_volunteer_star`;
+CREATE TABLE `cms_volunteer_star` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL COMMENT '志愿者姓名',
+  `avatar` varchar(500) DEFAULT NULL COMMENT '头像图片',
+  `service_hours` int NOT NULL DEFAULT '0' COMMENT '服务时长(小时)',
+  `profile_url` varchar(500) DEFAULT NULL COMMENT '个人详情链接',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
+  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
+  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
+  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of cms_volunteer_star
+-- ----------------------------
+BEGIN;
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1, '武晓霞', '', 4615, '', 1, '1', '', '2026-02-14 11:40:56.711088', '[object Object]', '2026-02-14 13:59:26.000000', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (2, '康呼和', '/upload/default-avatar.png', 3612, '', 2, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (3, '霍志宁', '/upload/default-avatar.png', 2561, '', 3, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (4, '谢林宏', '/upload/default-avatar.png', 2521, '', 4, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (5, '董建辉', '/upload/default-avatar.png', 2459, '', 5, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (6, '李萍', '/upload/default-avatar.png', 2394, '', 6, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (7, '左利涛', '/upload/default-avatar.png', 2386, '', 7, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+INSERT INTO `cms_volunteer_star` (`id`, `name`, `avatar`, `service_hours`, `profile_url`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (8, '宋子奇', '/upload/default-avatar.png', 2212, '', 8, '1', '', '2026-02-14 11:40:56.711088', '', '2026-02-14 11:40:56.711088', '0');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for cms_volunteer_statistics
+-- ----------------------------
+DROP TABLE IF EXISTS `cms_volunteer_statistics`;
+CREATE TABLE `cms_volunteer_statistics` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `stat_key` varchar(50) NOT NULL COMMENT '统计项key',
+  `stat_name` varchar(100) NOT NULL COMMENT '统计项名称',
+  `stat_value` bigint NOT NULL DEFAULT '0' COMMENT '统计值',
+  `unit` varchar(20) DEFAULT NULL COMMENT '单位',
+  `sort_order` int NOT NULL DEFAULT '0' COMMENT '排序',
+  `status` varchar(1) NOT NULL DEFAULT '1' COMMENT '状态：0禁用 1启用',
+  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
+  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
+  `del_flag` varchar(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of cms_volunteer_statistics
+-- ----------------------------
+BEGIN;
+INSERT INTO `cms_volunteer_statistics` (`id`, `stat_key`, `stat_name`, `stat_value`, `unit`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (1, 'total_users', '注册用户数', 161371, '人', 1, '1', '', '2026-02-14 11:40:56.710013', '[object Object]', '2026-02-14 13:05:03.000000', '0');
+INSERT INTO `cms_volunteer_statistics` (`id`, `stat_key`, `stat_name`, `stat_value`, `unit`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (2, 'volunteer_count', '注册文艺志愿者数', 123123, '人', 2, '1', '', '2026-02-14 11:40:56.710013', '[object Object]', '2026-02-14 13:39:37.000000', '0');
+INSERT INTO `cms_volunteer_statistics` (`id`, `stat_key`, `stat_name`, `stat_value`, `unit`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (3, 'organization_count', '注册文艺志愿者组织数', 5296, '个', 3, '1', '', '2026-02-14 11:40:56.710013', '', '2026-02-14 11:40:56.710013', '0');
+INSERT INTO `cms_volunteer_statistics` (`id`, `stat_key`, `stat_name`, `stat_value`, `unit`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (4, 'activity_count', '文艺志愿活动数', 16386, '次', 4, '1', '', '2026-02-14 11:40:56.710013', '', '2026-02-14 11:40:56.710013', '0');
+INSERT INTO `cms_volunteer_statistics` (`id`, `stat_key`, `stat_name`, `stat_value`, `unit`, `sort_order`, `status`, `create_by`, `create_time`, `update_by`, `update_time`, `del_flag`) VALUES (5, 'service_hours', '文艺志愿服务时长', 1426001, '小时', 5, '1', '', '2026-02-14 11:40:56.710013', '', '2026-02-14 11:40:56.710013', '0');
 COMMIT;
 
 -- ----------------------------
@@ -775,30 +1033,30 @@ COMMIT;
 DROP TABLE IF EXISTS `gen_table`;
 CREATE TABLE `gen_table` (
   `table_id` int NOT NULL AUTO_INCREMENT COMMENT '编号',
-  `table_name` varchar(200) NOT NULL DEFAULT '' COMMENT '表名称',
-  `table_comment` varchar(500) NOT NULL DEFAULT '' COMMENT '表描述',
-  `sub_table_name` varchar(64) DEFAULT NULL COMMENT '关联子表的表名',
-  `sub_table_fk_name` varchar(64) DEFAULT NULL COMMENT '子表关联的外键名',
-  `class_name` varchar(100) NOT NULL DEFAULT '' COMMENT '实体类名称',
-  `tpl_category` varchar(200) NOT NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
-  `tpl_web_type` varchar(30) NOT NULL DEFAULT 'element-plus' COMMENT '前端模板类型（element-ui模版 element-plus模版）',
-  `package_name` varchar(100) NOT NULL COMMENT '生成包路径',
-  `module_name` varchar(30) NOT NULL COMMENT '生成模块名',
-  `business_name` varchar(30) NOT NULL COMMENT '生成业务名',
-  `function_name` varchar(50) NOT NULL COMMENT '生成功能名',
-  `function_author` varchar(50) NOT NULL COMMENT '生成功能作者',
-  `gen_type` char(1) NOT NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
-  `gen_path` varchar(200) NOT NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
-  `options` varchar(1000) NOT NULL DEFAULT '' COMMENT '其它生成选项',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `table_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '表名称',
+  `table_comment` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '表描述',
+  `sub_table_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '关联子表的表名',
+  `sub_table_fk_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '子表关联的外键名',
+  `class_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '实体类名称',
+  `tpl_category` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'crud' COMMENT '使用的模板（crud单表操作 tree树表操作）',
+  `tpl_web_type` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'element-plus' COMMENT '前端模板类型（element-ui模版 element-plus模版）',
+  `package_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '生成包路径',
+  `module_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '生成模块名',
+  `business_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '生成业务名',
+  `function_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '生成功能名',
+  `function_author` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '生成功能作者',
+  `gen_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '生成代码方式（0zip压缩包 1自定义路径）',
+  `gen_path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '/' COMMENT '生成路径（不填默认项目路径）',
+  `options` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '其它生成选项',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`table_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='代码生成业务表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`table_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='代码生成业务表';
 
 -- ----------------------------
 -- Records of gen_table
@@ -813,32 +1071,32 @@ DROP TABLE IF EXISTS `gen_table_column`;
 CREATE TABLE `gen_table_column` (
   `column_id` int NOT NULL AUTO_INCREMENT COMMENT '编号',
   `table_id` int NOT NULL COMMENT '归属表编号',
-  `column_name` varchar(200) NOT NULL COMMENT '列名称',
-  `column_comment` varchar(500) NOT NULL COMMENT '列描述',
-  `column_type` varchar(100) NOT NULL COMMENT '列类型',
-  `java_type` varchar(500) NOT NULL COMMENT 'JAVA类型',
-  `java_field` varchar(200) NOT NULL COMMENT 'JAVA字段名',
-  `is_pk` char(1) NOT NULL DEFAULT '0' COMMENT '是否主键（1是）',
-  `is_increment` char(1) NOT NULL DEFAULT '0' COMMENT '是否自增（1是）',
-  `is_required` char(1) NOT NULL DEFAULT '0' COMMENT '是否必填（1是）',
-  `is_insert` char(1) NOT NULL DEFAULT '0' COMMENT '是否为插入字段（1是）',
-  `is_edit` char(1) DEFAULT '0' COMMENT '是否编辑字段（1是）',
-  `is_list` char(1) DEFAULT '0' COMMENT '是否列表字段（1是）',
-  `is_query` char(1) DEFAULT '1' COMMENT '是否查询字段（1是）',
-  `query_type` varchar(200) NOT NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
-  `html_type` varchar(200) NOT NULL DEFAULT '' COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
-  `dict_type` varchar(200) NOT NULL DEFAULT '' COMMENT '字典类型',
-  `column_default` varchar(200) DEFAULT NULL COMMENT '默认值',
+  `column_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '列名称',
+  `column_comment` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '列描述',
+  `column_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '列类型',
+  `java_type` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'JAVA类型',
+  `java_field` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT 'JAVA字段名',
+  `is_pk` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否主键（1是）',
+  `is_increment` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否自增（1是）',
+  `is_required` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否必填（1是）',
+  `is_insert` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否为插入字段（1是）',
+  `is_edit` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '0' COMMENT '是否编辑字段（1是）',
+  `is_list` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '0' COMMENT '是否列表字段（1是）',
+  `is_query` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '1' COMMENT '是否查询字段（1是）',
+  `query_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'EQ' COMMENT '查询方式（等于、不等于、大于、小于、范围）',
+  `html_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）',
+  `dict_type` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '字典类型',
+  `column_default` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '默认值',
   `sort` int NOT NULL COMMENT '排序',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`column_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='代码生成业务表字段';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`column_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='代码生成业务表字段';
 
 -- ----------------------------
 -- Records of gen_table_column
@@ -852,24 +1110,25 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config` (
   `config_id` int NOT NULL AUTO_INCREMENT COMMENT '参数主键',
-  `config_name` varchar(100) NOT NULL DEFAULT '' COMMENT '参数名称',
-  `config_key` varchar(100) NOT NULL DEFAULT '' COMMENT '参数键名',
-  `config_value` varchar(500) NOT NULL DEFAULT '' COMMENT '参数键值',
-  `config_type` char(1) NOT NULL DEFAULT 'N' COMMENT '系统内置',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `config_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '参数名称',
+  `config_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '参数键名',
+  `config_value` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '参数键值',
+  `config_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'N' COMMENT '系统内置',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`config_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='参数配置表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`config_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='参数配置表';
 
 -- ----------------------------
 -- Records of sys_config
 -- ----------------------------
 BEGIN;
+INSERT INTO `sys_config` (`config_id`, `config_name`, `config_key`, `config_value`, `config_type`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `status`, `del_flag`) VALUES (100, '验证码开关', 'sys.account.captchaEnabled', 'true', 'Y', 'admin', '2026-02-08 18:59:28.000000', '', '2026-02-08 18:59:28.017780', NULL, '0', '0');
 COMMIT;
 
 -- ----------------------------
@@ -879,21 +1138,21 @@ DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept` (
   `dept_id` int NOT NULL AUTO_INCREMENT COMMENT '部门ID',
   `parent_id` int NOT NULL DEFAULT '0' COMMENT '父部门ID',
-  `ancestors` varchar(50) NOT NULL DEFAULT '0' COMMENT '祖级列表',
-  `dept_name` varchar(30) NOT NULL COMMENT '部门名称',
+  `ancestors` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '祖级列表',
+  `dept_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '部门名称',
   `order_num` int NOT NULL DEFAULT '0' COMMENT '显示顺序',
-  `leader` varchar(20) NOT NULL COMMENT '负责人',
-  `phone` varchar(11) NOT NULL DEFAULT '' COMMENT '联系电话',
-  `email` varchar(50) NOT NULL DEFAULT '' COMMENT '邮箱',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `leader` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '负责人',
+  `phone` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '联系电话',
+  `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '邮箱',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`dept_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=200 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='部门表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`dept_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=200 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='部门表';
 
 -- ----------------------------
 -- Records of sys_dept
@@ -908,21 +1167,21 @@ DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data` (
   `dict_code` int NOT NULL AUTO_INCREMENT COMMENT '字典主键',
   `dict_sort` int NOT NULL DEFAULT '0' COMMENT '字典排序',
-  `dict_label` varchar(100) NOT NULL COMMENT '字典标签',
-  `dict_value` varchar(100) NOT NULL COMMENT '字典键值',
-  `dict_type` varchar(100) NOT NULL COMMENT '字典类型',
-  `css_class` varchar(100) NOT NULL DEFAULT '' COMMENT '样式属性',
-  `list_class` varchar(100) NOT NULL COMMENT '表格回显样式',
-  `is_default` char(1) NOT NULL DEFAULT 'N' COMMENT '是否默认',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `dict_label` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '字典标签',
+  `dict_value` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '字典键值',
+  `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '字典类型',
+  `css_class` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '样式属性',
+  `list_class` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '表格回显样式',
+  `is_default` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'N' COMMENT '是否默认',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`dict_code`)
-) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='字典数据表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`dict_code`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='字典数据表';
 
 -- ----------------------------
 -- Records of sys_dict_data
@@ -936,18 +1195,18 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type` (
   `dict_id` int NOT NULL AUTO_INCREMENT COMMENT '字典主键',
-  `dict_name` varchar(100) NOT NULL COMMENT '字典名称',
-  `dict_type` varchar(100) NOT NULL COMMENT '字典类型',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `dict_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '字典名称',
+  `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '字典类型',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`dict_id`),
-  UNIQUE KEY `IDX_f4e4273658733a3bbe6a2479bf` (`dict_type`)
-) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='字典类型表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`dict_id`) USING BTREE,
+  UNIQUE KEY `IDX_f4e4273658733a3bbe6a2479bf` (`dict_type`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='字典类型表';
 
 -- ----------------------------
 -- Records of sys_dict_type
@@ -961,21 +1220,21 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_job`;
 CREATE TABLE `sys_job` (
   `job_id` int NOT NULL AUTO_INCREMENT COMMENT '任务ID',
-  `job_name` varchar(64) NOT NULL COMMENT '任务名称',
-  `job_group` varchar(64) NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
-  `invoke_target` varchar(500) NOT NULL COMMENT '调用目标字符串',
-  `cron_expression` varchar(255) DEFAULT NULL COMMENT 'cron执行表达式',
-  `misfire_policy` varchar(20) DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
-  `concurrent` char(1) DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '调用目标字符串',
+  `cron_expression` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT 'cron执行表达式',
+  `misfire_policy` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '3' COMMENT '计划执行错误策略（1立即执行 2执行一次 3放弃执行）',
+  `concurrent` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`job_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='定时任务表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`job_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='定时任务表';
 
 -- ----------------------------
 -- Records of sys_job
@@ -989,15 +1248,15 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_job_log`;
 CREATE TABLE `sys_job_log` (
   `job_log_id` int NOT NULL AUTO_INCREMENT COMMENT '任务日志ID',
-  `job_name` varchar(64) NOT NULL COMMENT '任务名称',
-  `job_group` varchar(64) NOT NULL COMMENT '任务组名',
-  `invoke_target` varchar(500) NOT NULL COMMENT '调用目标字符串',
-  `job_message` varchar(500) DEFAULT NULL COMMENT '日志信息',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
-  `exception_info` varchar(2000) DEFAULT NULL COMMENT '异常信息',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '调用目标字符串',
+  `job_message` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '日志信息',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '执行状态（0正常 1失败）',
+  `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '异常信息',
   `create_time` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  PRIMARY KEY (`job_log_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='任务调度日志表';
+  PRIMARY KEY (`job_log_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='任务调度日志表';
 
 -- ----------------------------
 -- Records of sys_job_log
@@ -1011,17 +1270,17 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor` (
   `info_id` int NOT NULL AUTO_INCREMENT COMMENT '访问ID',
-  `user_name` varchar(50) NOT NULL DEFAULT '' COMMENT '用户账号',
-  `ipaddr` varchar(128) NOT NULL DEFAULT '' COMMENT '登录IP地址',
-  `login_location` varchar(255) NOT NULL DEFAULT '' COMMENT '登录地点',
-  `browser` varchar(50) NOT NULL DEFAULT '' COMMENT '浏览器类型',
-  `os` varchar(50) NOT NULL DEFAULT '' COMMENT '操作系统',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `msg` varchar(255) NOT NULL DEFAULT '' COMMENT '提示消息',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `user_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '用户账号',
+  `ipaddr` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '登录IP地址',
+  `login_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '登录地点',
+  `browser` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '浏览器类型',
+  `os` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '操作系统',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `msg` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '提示消息',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
   `login_time` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '访问时间',
-  PRIMARY KEY (`info_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=117 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='系统访问记录';
+  PRIMARY KEY (`info_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=139 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='系统访问记录';
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -1044,6 +1303,28 @@ INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`
 INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (114, 'admin', '::1', '陕西省西安市 联通', 'Chrome 144.0.0', 'Mac OS X', '0', '登录成功', '0', '2026-02-08 16:30:37.532079');
 INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (115, 'admin', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '0', '退出成功', '0', '2026-02-08 16:38:26.472978');
 INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (116, 'cms_admin', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '0', '登录成功', '0', '2026-02-08 16:38:30.889981');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (117, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 144.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 19:02:52.753008');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (118, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 144.0.0', 'Windows', '0', '退出成功', '0', '2026-02-08 19:23:29.079275');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (119, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 144.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 19:23:46.802719');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (120, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 19:28:13.657921');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (121, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '退出成功', '0', '2026-02-08 20:06:48.659112');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (122, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 20:11:28.193869');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (123, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '退出成功', '0', '2026-02-08 20:11:33.046520');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (124, '', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '1', '验证码错误', '0', '2026-02-08 20:18:52.276714');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (125, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 20:18:58.221546');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (126, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 20:48:29.817580');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (127, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 20:56:23.002214');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (128, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-08 21:08:43.668716');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (129, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-10 13:37:58.071146');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (130, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-10 14:05:36.033229');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (131, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-10 22:55:15.279522');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (132, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 144.0.0', 'Windows', '0', '登录成功', '0', '2026-02-10 23:36:58.588400');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (133, 'admin', '::1', '陕西省榆林市 电信', 'Chrome 137.0.0', 'Windows', '0', '登录成功', '0', '2026-02-11 11:40:41.297144');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (134, 'admin', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '0', '登录成功', '0', '2026-02-14 12:04:08.990994');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (135, '', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '1', '验证码错误', '0', '2026-02-14 12:50:49.044547');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (136, 'admin', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '0', '登录成功', '0', '2026-02-14 12:50:53.654408');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (137, '', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '1', '验证码错误', '0', '2026-02-14 12:53:38.864746');
+INSERT INTO `sys_logininfor` (`info_id`, `user_name`, `ipaddr`, `login_location`, `browser`, `os`, `status`, `msg`, `del_flag`, `login_time`) VALUES (138, 'admin', '::1', '陕西省西安市 联通', 'Chrome 135.0.0', 'Mac OS X', '0', '登录成功', '0', '2026-02-14 12:53:40.724295');
 COMMIT;
 
 -- ----------------------------
@@ -1052,27 +1333,27 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu` (
   `menu_id` int NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
-  `menu_name` varchar(50) NOT NULL COMMENT '菜单名称',
+  `menu_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '菜单名称',
   `parent_id` int NOT NULL COMMENT '父菜单ID',
   `order_num` int NOT NULL DEFAULT '0' COMMENT '显示顺序',
-  `path` varchar(200) NOT NULL DEFAULT '' COMMENT '路由地址',
-  `component` varchar(255) DEFAULT NULL COMMENT '组件路径',
-  `query` varchar(255) NOT NULL DEFAULT '' COMMENT '路由参数',
-  `is_frame` char(1) NOT NULL DEFAULT '1' COMMENT '是否为外链',
-  `is_cache` char(1) NOT NULL DEFAULT '0' COMMENT '是否缓存',
-  `menu_type` char(1) NOT NULL DEFAULT 'M' COMMENT '菜单类型',
-  `visible` char(1) NOT NULL DEFAULT '0' COMMENT '是否显示',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `perms` varchar(100) NOT NULL DEFAULT '' COMMENT '权限标识',
-  `icon` varchar(100) NOT NULL DEFAULT '' COMMENT '菜单图标',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `path` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '路由地址',
+  `component` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '组件路径',
+  `query` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '路由参数',
+  `is_frame` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '是否为外链',
+  `is_cache` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否缓存',
+  `menu_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'M' COMMENT '菜单类型',
+  `visible` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '是否显示',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `perms` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '权限标识',
+  `icon` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '菜单图标',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`menu_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2212 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='菜单权限表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`menu_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=2228 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='菜单权限表';
 
 -- ----------------------------
 -- Records of sys_menu
@@ -1096,8 +1377,8 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (112, '服务监控', 2, 4, 'server', 'monitor/server/index', '', '1', '0', 'C', '0', '0', 'monitor:server:list', 'server', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '服务监控菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (113, '缓存监控', 2, 5, 'cache', 'monitor/cache/index', '', '1', '0', 'C', '0', '0', 'monitor:cache:list', 'redis', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '缓存监控菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (114, '缓存列表', 2, 6, 'cacheList', 'monitor/cache/list', '', '1', '0', 'C', '0', '0', 'monitor:cache:list', 'redis-list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '缓存列表菜单', '0');
-INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (115, '表单构建', 3, 1, 'build', 'tool/build/index', '', '1', '0', 'C', '0', '0', 'tool:build:list', 'build', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '表单构建菜单', '0');
-INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (116, '代码生成', 3, 2, 'gen', 'tool/gen/index', '', '1', '0', 'C', '0', '0', 'tool:gen:list', 'code', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '代码生成菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (115, '表单构建', 3, 1, 'build', 'tool/build/index', '', '1', '0', 'C', '0', '1', 'tool:build:list', 'build', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-14 15:08:44.000000', '表单构建菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (116, '代码生成', 3, 2, 'gen', 'tool/gen/index', '', '1', '0', 'C', '0', '1', 'tool:gen:list', 'code', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-14 15:08:48.000000', '代码生成菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (117, '系统接口', 3, 3, 'swagger', 'tool/swagger/index', '', '1', '0', 'C', '0', '0', 'tool:swagger:list', 'swagger', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '系统接口菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (500, '操作日志', 108, 1, 'operlog', 'monitor/operlog/index', '', '1', '0', 'C', '0', '0', 'monitor:operlog:list', 'form', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '操作日志菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (501, '登录日志', 108, 2, 'logininfor', 'monitor/logininfor/index', '', '1', '0', 'C', '0', '0', 'monitor:logininfor:list', 'logininfor', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '登录日志菜单', '0');
@@ -1168,7 +1449,7 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2005, '表彰激励', 2000, 5, 'awards', 'cms/article/index', 'categoryCode=awards', '1', '0', 'C', '0', '0', 'cms:article:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '表彰激励菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2006, '公告公示', 2000, 6, 'announcements', 'cms/article/index', 'categoryCode=notice', '1', '0', 'C', '0', '0', 'cms:article:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '公告公示菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2007, '专题', 2000, 7, 'topics', 'cms/special/index', '', '1', '0', 'C', '0', '0', 'cms:special:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '专题菜单', '0');
-INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2008, '武汉联动', 2000, 8, 'cooperation', 'cms/article/index', 'categoryCode=cooperation', '1', '0', 'C', '0', '0', 'cms:article:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '武汉联动菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2008, '武汉联动', 2000, 8, 'cooperation', 'cms/article/index', 'categoryCode=cooperation', '1', '0', 'C', '0', '0', 'cms:article:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-10 23:00:16.532903', '全国联动菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2009, '网站导航', 2000, 9, 'navigation', 'cms/navigation/index', '', '1', '0', 'C', '0', '0', 'cms:navigation:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '网站导航菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2010, '文章分类', 2000, 10, 'category', 'cms/category/index', '', '1', '0', 'C', '0', '0', 'cms:category:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '文章分类菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2011, '轮播图管理', 2000, 11, 'banner', 'cms/banner/index', '', '1', '0', 'C', '0', '1', 'cms:banner:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 15:37:01.000000', '轮播图管理菜单', '0');
@@ -1176,7 +1457,7 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2013, '友情链接', 2000, 13, 'link', 'cms/link/index', '', '1', '0', 'C', '0', '0', 'cms:link:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '友情链接菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2014, '快捷链接', 2000, 14, 'quickLink', 'cms/quickLink/index', '', '1', '0', 'C', '0', '0', 'cms:quickLink:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '快捷链接菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2015, '单页管理', 2000, 15, 'page', 'cms/page/index', '', '1', '0', 'C', '0', '1', 'cms:page:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 15:37:08.000000', '单页管理菜单', '0');
-INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2016, '网站配置', 2000, 16, 'siteConfig', 'cms/site-config/index', '', '1', '0', 'C', '0', '1', 'cms:siteConfig:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 15:37:05.000000', '网站配置菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2016, '网站配置', 2000, 16, 'siteConfig', 'cms/siteConfig/index', '', '1', '0', 'C', '0', '0', 'cms:siteConfig:list', 'list', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-14 14:11:16.000000', '网站配置菜单', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2101, '协会概况查询', 2001, 1, '', '', '', '1', '0', 'F', '0', '0', 'cms:about:query', '#', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2102, '协会概况新增', 2001, 2, '', '', '', '1', '0', 'F', '0', '0', 'cms:about:add', '#', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2103, '协会概况修改', 2001, 3, '', '', '', '1', '0', 'F', '0', '0', 'cms:about:edit', '#', 'admin', '2026-02-08 12:47:48.000000', 'admin', '2026-02-08 12:47:48.000000', '', '0');
@@ -1201,6 +1482,22 @@ INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2209, '文章审核查询', 2208, 1, '', '', '', '1', '0', 'F', '0', '0', 'cms:article:audit:query', '#', 'admin', '2026-02-08 14:53:28.000000', 'admin', '2026-02-08 14:53:28.000000', '', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2210, '文章审核操作', 2208, 2, '', '', '', '1', '0', 'F', '0', '0', 'cms:article:audit:exec', '#', 'admin', '2026-02-08 14:53:28.000000', 'admin', '2026-02-08 14:53:28.000000', '', '0');
 INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2211, '文章发布', 2208, 3, '', '', '', '1', '0', 'F', '0', '0', 'cms:article:publish', '#', 'admin', '2026-02-08 14:53:28.000000', 'admin', '2026-02-08 14:53:28.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2212, '志愿者管理', 2000, 17, 'volunteer', '', '', '1', '0', 'M', '0', '0', '', 'peoples', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '志愿者管理目录', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2213, '志愿者统计', 2212, 1, 'statistics', 'cms/volunteer-statistics/index', '', '1', '0', 'C', '0', '0', 'cms:volunteerStatistics:list', 'chart', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '志愿者统计菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2214, '志愿者统计查询', 2213, 1, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStatistics:query', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2215, '志愿者统计新增', 2213, 2, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStatistics:add', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2216, '志愿者统计修改', 2213, 3, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStatistics:edit', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2217, '志愿者统计删除', 2213, 4, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStatistics:remove', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2218, '志愿者之星', 2212, 2, 'star', 'cms/volunteer-star/index', '', '1', '0', 'C', '0', '0', 'cms:volunteerStar:list', 'star', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '志愿者之星菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2219, '志愿者之星查询', 2218, 1, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStar:query', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2220, '志愿者之星新增', 2218, 2, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStar:add', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2221, '志愿者之星修改', 2218, 3, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStar:edit', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2222, '志愿者之星删除', 2218, 4, '', '', '', '1', '0', 'F', '0', '0', 'cms:volunteerStar:remove', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2223, '注册二维码', 2212, 3, 'qrcode', 'cms/register-qrcode/index', '', '1', '0', 'C', '0', '0', 'cms:registerQrcode:list', 'qrcode', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '注册二维码菜单', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2224, '注册二维码查询', 2223, 1, '', '', '', '1', '0', 'F', '0', '0', 'cms:registerQrcode:query', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2225, '注册二维码新增', 2223, 2, '', '', '', '1', '0', 'F', '0', '0', 'cms:registerQrcode:add', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2226, '注册二维码修改', 2223, 3, '', '', '', '1', '0', 'F', '0', '0', 'cms:registerQrcode:edit', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
+INSERT INTO `sys_menu` (`menu_id`, `menu_name`, `parent_id`, `order_num`, `path`, `component`, `query`, `is_frame`, `is_cache`, `menu_type`, `visible`, `status`, `perms`, `icon`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `del_flag`) VALUES (2227, '注册二维码删除', 2223, 4, '', '', '', '1', '0', 'F', '0', '0', 'cms:registerQrcode:remove', '#', 'admin', '2026-02-14 11:53:21.000000', 'admin', '2026-02-14 11:53:21.000000', '', '0');
 COMMIT;
 
 -- ----------------------------
@@ -1209,18 +1506,18 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_notice`;
 CREATE TABLE `sys_notice` (
   `notice_id` int NOT NULL AUTO_INCREMENT COMMENT '公告ID',
-  `notice_title` varchar(50) NOT NULL DEFAULT '' COMMENT '公告标题',
-  `notice_type` char(1) NOT NULL COMMENT '公告类型',
-  `notice_content` longtext COMMENT '公告内容',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `notice_title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '公告标题',
+  `notice_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '公告类型',
+  `notice_content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci COMMENT '公告内容',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`notice_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='通知公告表';
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`notice_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='通知公告表';
 
 -- ----------------------------
 -- Records of sys_notice
@@ -1233,25 +1530,25 @@ COMMIT;
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log` (
-  `title` varchar(50) NOT NULL DEFAULT '' COMMENT '模块标题',
+  `title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '模块标题',
   `business_type` int NOT NULL DEFAULT '0' COMMENT '业务类型',
-  `request_method` varchar(10) NOT NULL DEFAULT '' COMMENT '请求方式',
-  `oper_name` varchar(50) NOT NULL DEFAULT '' COMMENT '操作人员',
-  `dept_name` varchar(50) NOT NULL DEFAULT '' COMMENT '部门名称',
-  `oper_url` varchar(255) NOT NULL DEFAULT '' COMMENT '请求URL',
-  `oper_location` varchar(255) NOT NULL DEFAULT '' COMMENT '操作地点',
-  `oper_param` varchar(2000) NOT NULL DEFAULT '' COMMENT '请求参数',
-  `json_result` varchar(2000) NOT NULL DEFAULT '' COMMENT '返回参数',
-  `error_msg` varchar(2000) NOT NULL DEFAULT '' COMMENT '错误消息',
+  `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '请求方式',
+  `oper_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '操作人员',
+  `dept_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '部门名称',
+  `oper_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '请求URL',
+  `oper_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '操作地点',
+  `oper_param` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '请求参数',
+  `json_result` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '返回参数',
+  `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '错误消息',
   `oper_id` int NOT NULL AUTO_INCREMENT COMMENT '日志主键',
-  `method` varchar(100) NOT NULL DEFAULT '' COMMENT '方法名称',
-  `oper_ip` varchar(255) NOT NULL DEFAULT '' COMMENT '主机地址',
+  `method` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '方法名称',
+  `oper_ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '主机地址',
   `oper_time` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) COMMENT '操作时间',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '登录状态',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '登录状态',
   `cost_time` int NOT NULL DEFAULT '0' COMMENT '消耗时间',
-  `operator_type` varchar(255) NOT NULL DEFAULT '0' COMMENT '操作类别',
-  PRIMARY KEY (`oper_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='操作日志记录';
+  `operator_type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '操作类别',
+  PRIMARY KEY (`oper_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='操作日志记录';
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -1265,18 +1562,18 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_post`;
 CREATE TABLE `sys_post` (
   `post_id` int NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
-  `post_code` varchar(64) NOT NULL COMMENT '岗位编码',
-  `post_name` varchar(50) NOT NULL COMMENT '岗位名称',
+  `post_code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '岗位编码',
+  `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '岗位名称',
   `post_sort` int NOT NULL DEFAULT '0' COMMENT '显示顺序',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  PRIMARY KEY (`post_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='岗位信息表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  PRIMARY KEY (`post_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='岗位信息表';
 
 -- ----------------------------
 -- Records of sys_post
@@ -1290,21 +1587,21 @@ COMMIT;
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role` (
   `role_id` int NOT NULL AUTO_INCREMENT COMMENT '角色ID',
-  `role_name` varchar(30) NOT NULL COMMENT '角色名称',
-  `role_key` varchar(100) NOT NULL COMMENT '角色权限字符串',
+  `role_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '角色名称',
+  `role_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '角色权限字符串',
   `role_sort` int NOT NULL DEFAULT '0' COMMENT '显示顺序',
-  `data_scope` char(1) NOT NULL DEFAULT '1' COMMENT '数据范围',
+  `data_scope` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '1' COMMENT '数据范围',
   `menu_check_strictly` tinyint NOT NULL DEFAULT '0' COMMENT '菜单树选择项是否关联显示',
   `dept_check_strictly` tinyint NOT NULL DEFAULT '0' COMMENT '部门树选择项是否关联显示',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  PRIMARY KEY (`role_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='角色信息表';
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  PRIMARY KEY (`role_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='角色信息表';
 
 -- ----------------------------
 -- Records of sys_role
@@ -1322,8 +1619,8 @@ DROP TABLE IF EXISTS `sys_role_dept`;
 CREATE TABLE `sys_role_dept` (
   `role_id` int NOT NULL DEFAULT '0' COMMENT '角色ID',
   `dept_id` int NOT NULL DEFAULT '0' COMMENT '部门ID',
-  PRIMARY KEY (`role_id`,`dept_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='角色和部门关联表';
+  PRIMARY KEY (`role_id`,`dept_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='角色和部门关联表';
 
 -- ----------------------------
 -- Records of sys_role_dept
@@ -1338,8 +1635,8 @@ DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu` (
   `role_id` int NOT NULL DEFAULT '0' COMMENT '角色ID',
   `menu_id` int NOT NULL DEFAULT '0' COMMENT '菜单ID',
-  PRIMARY KEY (`role_id`,`menu_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='角色和菜单关联表';
+  PRIMARY KEY (`role_id`,`menu_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='角色和菜单关联表';
 
 -- ----------------------------
 -- Records of sys_role_menu
@@ -1627,21 +1924,21 @@ COMMIT;
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_upload`;
 CREATE TABLE `sys_upload` (
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `upload_id` varchar(255) NOT NULL COMMENT '任务Id',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `upload_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '任务Id',
   `size` int NOT NULL COMMENT '文件大小',
-  `file_name` varchar(255) NOT NULL COMMENT '文件路径',
-  `new_file_name` varchar(255) NOT NULL COMMENT '文件名',
-  `url` varchar(255) NOT NULL COMMENT '文件地址',
-  `ext` varchar(255) DEFAULT NULL COMMENT '拓展名',
-  PRIMARY KEY (`upload_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='文件上传记录';
+  `file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文件路径',
+  `new_file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文件名',
+  `url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文件地址',
+  `ext` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '拓展名',
+  PRIMARY KEY (`upload_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='文件上传记录';
 
 -- ----------------------------
 -- Records of sys_upload
@@ -1650,6 +1947,8 @@ BEGIN;
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:12:23.671607', '', '2026-02-08 15:12:23.671607', NULL, '079ad3ba88b5467d8b380fae72769684', 182353, '/public/PixPin_2026-02-08_15-12-22.png_1770534743669.png', 'PixPin_2026-02-08_15-12-22.png_1770534743669.png', 'http:/localhost:8080/public/PixPin_2026-02-08_15-12-22.png_1770534743669.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:39:00.516847', '', '2026-02-08 15:39:00.516847', NULL, '0e547cdc5ce44f2fa7eb015ee93d386e', 236007, '/public/35_20240326192614A018.png_1770536340470.png', '35_20240326192614A018.png_1770536340470.png', 'http:/localhost:8080/public/35_20240326192614A018.png_1770536340470.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 14:42:09.043735', '', '2026-02-08 14:42:09.043735', NULL, '23a0d6bea80b4d68bc4f92fbeb36649d', 12064, '/public/20231017112056A013_20240103101656A013_20240103145652A042.png_1770532929027.png', '20231017112056A013_20240103101656A013_20240103145652A042.png_1770532929027.png', 'http:/localhost:8080/public/20231017112056A013_20240103101656A013_20240103145652A042.png_1770532929027.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-10 14:11:34.553816', '', '2026-02-10 14:11:34.553816', NULL, '25d912b4296d426dab97bd281adf5f8b', 206998, '/public/微信图片_20251229093131_42_2.png_1770703894550.png', '微信图片_20251229093131_42_2.png_1770703894550.png', 'http:/localhost:8080/public/微信图片_20251229093131_42_2.png_1770703894550.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 13:52:52.115746', '', '2026-02-14 13:52:52.115746', NULL, '263f844c31964f18b6eaa3bd0fb6f0b9', 17955, '/public/qrcode.png_1771048372106.png', 'qrcode.png_1771048372106.png', 'http:/localhost:8080/public/qrcode.png_1771048372106.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:18:16.924181', '', '2026-02-08 15:18:16.924181', NULL, '2a0df8fada3943d99256543e345de1ed', 88930, '/public/640_20250407163757A193.jpg_1770535096918.jpeg', '640_20250407163757A193.jpg_1770535096918.jpeg', 'http:/localhost:8080/public/640_20250407163757A193.jpg_1770535096918.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 14:36:51.127895', '', '2026-02-08 14:36:51.127895', NULL, '2e213e963f0a4f97aa4c85e24bc36334', 137025, '/public/PixPin_2026-02-08_14-36-50.png_1770532611124.png', 'PixPin_2026-02-08_14-36-50.png_1770532611124.png', 'http:/localhost:8080/public/PixPin_2026-02-08_14-36-50.png_1770532611124.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:25:07.665370', '', '2026-02-08 15:25:07.665370', NULL, '31b297a134644d029c2131e8dc9b15d7', 230212, '/public/要闻_20251129210255A439.png_1770535507661.png', '要闻_20251129210255A439.png_1770535507661.png', 'http:/localhost:8080/public/要闻_20251129210255A439.png_1770535507661.png', '.png');
@@ -1662,17 +1961,24 @@ INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `upd
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:39:21.978144', '', '2026-02-08 15:39:21.978144', NULL, '547abe90c7144d99882b5ac121df3fcf', 466597, '/public/微信截图_20250127152457_20250127152507A188.png_1770536361972.png', '微信截图_20250127152457_20250127152507A188.png_1770536361972.png', 'http:/localhost:8080/public/微信截图_20250127152457_20250127152507A188.png_1770536361972.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 14:38:34.978399', '', '2026-02-08 14:38:34.978399', NULL, '56e59a34830e46239dcdf994cff8c0ce', 74796, '/public/660_20250407164737A195.jpg_1770532714969.jpeg', '660_20250407164737A195.jpg_1770532714969.jpeg', 'http:/localhost:8080/public/660_20250407164737A195.jpg_1770532714969.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 14:36:43.145221', '', '2026-02-08 14:36:43.145221', NULL, '6d87c6e447694a4f8d2c07db174297bd', 74796, '/public/660_20250407164737A195.jpg_1770532603140.jpeg', '660_20250407164737A195.jpg_1770532603140.jpeg', 'http:/localhost:8080/public/660_20250407164737A195.jpg_1770532603140.jpeg', '.jpeg');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:09:55.683639', '', '2026-02-14 14:09:55.683639', NULL, '77ebeadb620b447ea87b2649deb42986', 268393, '/public/640_20250127152953A190.jpg_1771049395678.jpeg', '640_20250127152953A190.jpg_1771049395678.jpeg', 'http:/localhost:8080/public/640_20250127152953A190.jpg_1771049395678.jpeg', '.jpeg');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:42:14.892032', '', '2026-02-14 14:42:14.892032', NULL, '79e7b81e6fdd4c229f4bc9e4c89ad2e1', 17005, '/public/20240103100209A005_20240103145859A047.png_1771051334887.png', '20240103100209A005_20240103145859A047.png_1771051334887.png', 'http:/localhost:8080/public/20240103100209A005_20240103145859A047.png_1771051334887.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 13:23:21.139035', '', '2026-02-08 13:23:21.139035', NULL, '7be2167aa3514a8aa474906fada30e0b', 91155, '/public/640 (1)_20240326195455A031.jpg_1770528201136.jpeg', '640 (1)_20240326195455A031.jpg_1770528201136.jpeg', 'http:/localhost:8080/public/640 (1)_20240326195455A031.jpg_1770528201136.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 13:10:31.330055', '', '2026-02-08 13:10:31.330055', NULL, '7c60e80900314a3eb77e2f16198dd57e', 96004, '/public/650_20250407164124A194.jpg_1770527431327.jpeg', '650_20250407164124A194.jpg_1770527431327.jpeg', 'http:/localhost:8080/public/650_20250407164124A194.jpg_1770527431327.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 14:42:28.888670', '', '2026-02-08 14:42:28.888670', NULL, '7f1dbe9d7dc64780b9a16a7aae14c110', 133861, '/public/微信截图_20250527094917_20250527094929A372.png_1770532948886.png', '微信截图_20250527094917_20250527094929A372.png_1770532948886.png', 'http:/localhost:8080/public/微信截图_20250527094917_20250527094929A372.png_1770532948886.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:09:33.950725', '', '2026-02-14 14:09:33.950725', NULL, '83d1bc233b544f6fa7ac0b6c598f139d', 268393, '/public/640_20250127152953A190.jpg_1771049373943.jpeg', '640_20250127152953A190.jpg_1771049373943.jpeg', 'http:/localhost:8080/public/640_20250127152953A190.jpg_1771049373943.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 13:10:47.053080', '', '2026-02-08 13:10:47.053080', NULL, '895cfba120c2461bb720ef55ae05fd34', 91155, '/public/640 (1)_20240326195455A031.jpg_1770527447048.jpeg', '640 (1)_20240326195455A031.jpg_1770527447048.jpeg', 'http:/localhost:8080/public/640 (1)_20240326195455A031.jpg_1770527447048.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:10:09.227393', '', '2026-02-08 15:10:09.227393', NULL, '8b571c90142942e4bf320c8188634f8e', 138006, '/public/640_20240326195300A030.jpg_1770534609221.jpeg', '640_20240326195300A030.jpg_1770534609221.jpeg', 'http:/localhost:8080/public/640_20240326195300A030.jpg_1770534609221.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:56:52.407773', '', '2026-02-08 15:56:52.407773', NULL, '8eae6fe45e1f4b888f66059fb01690ee', 96217, '/public/1225-_20240105162138A010.jpg_1770537412404.jpeg', '1225-_20240105162138A010.jpg_1770537412404.jpeg', 'http:/localhost:8080/public/1225-_20240105162138A010.jpg_1770537412404.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:12:13.914092', '', '2026-02-08 15:12:13.914092', NULL, '8eb6ebe81dc0498d87f04524a1966be6', 280836, '/public/1012海报_20240326194759A029.png_1770534733907.png', '1012海报_20240326194759A029.png_1770534733907.png', 'http:/localhost:8080/public/1012海报_20240326194759A029.png_1770534733907.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:39:36.558939', '', '2026-02-14 14:39:36.558939', NULL, '93988911472a41baab6c32f7a7be868c', 122154, '/public/1225_20240105161435A007.jpg_1771051176553.jpeg', '1225_20240105161435A007.jpg_1771051176553.jpeg', 'http:/localhost:8080/public/1225_20240105161435A007.jpg_1771051176553.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:40:06.960111', '', '2026-02-08 15:40:06.960111', NULL, 'bdb872bfc0bb4384be6cddc78eeae7b6', 150179, '/public/微信截图_20250128134002_20250128134020A192.png_1770536406956.png', '微信截图_20250128134002_20250128134020A192.png_1770536406956.png', 'http:/localhost:8080/public/微信截图_20250128134002_20250128134020A192.png_1770536406956.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 12:43:57.914473', '', '2026-02-08 12:43:57.914473', NULL, 'be01dfe93897468eaf034d2174c61046', 122154, '/public/1225_20240105161435A007.jpg_1770525837910.jpeg', '1225_20240105161435A007.jpg_1770525837910.jpeg', 'http:/localhost:8080/public/1225_20240105161435A007.jpg_1770525837910.jpeg', '.jpeg');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:40:00.634023', '', '2026-02-14 14:40:00.634023', NULL, 'c1aede973be54fb3a126a932cda8877b', 122154, '/public/1225_20240105161435A007.jpg_1771051200628.jpeg', '1225_20240105161435A007.jpg_1771051200628.jpeg', 'http:/localhost:8080/public/1225_20240105161435A007.jpg_1771051200628.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 12:43:51.697973', '', '2026-02-08 12:43:51.697973', NULL, 'c6450169d65246458483a623bb295cf8', 268393, '/public/640_20250127152953A190.jpg_1770525831667.jpeg', '640_20250127152953A190.jpg_1770525831667.jpeg', 'http:/localhost:8080/public/640_20250127152953A190.jpg_1770525831667.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:39:50.462153', '', '2026-02-08 15:39:50.462153', NULL, 'cb6eb6cb1cc54aa380290f4e45bc3ac0', 223221, '/public/微信图片_20240105160055_20240105160104A005.png_1770536390459.png', '微信图片_20240105160055_20240105160104A005.png_1770536390459.png', 'http:/localhost:8080/public/微信图片_20240105160055_20240105160104A005.png_1770536390459.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 20:19:54.068979', '', '2026-02-08 20:19:54.068979', NULL, 'cc53c4f3e54144259997ffb1a9b78bbf', 3498, '/public/vite.png_1770553194062.png', 'vite.png_1770553194062.png', 'http:/localhost:8080/public/vite.png_1770553194062.png', '.png');
+INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-14 14:39:48.927591', '', '2026-02-14 14:39:48.927591', NULL, 'd17231197f4841c09e8fdc16e703b847', 138006, '/public/640_20240326195300A030.jpg_1771051188921.jpeg', '640_20240326195300A030.jpg_1771051188921.jpeg', 'http:/localhost:8080/public/640_20240326195300A030.jpg_1771051188921.jpeg', '.jpeg');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:57:15.164644', '', '2026-02-08 15:57:15.164644', NULL, 'd65006ea87324b8d8f1b0c836a65c361', 149667, '/public/微信截图_20250127152704_20250127152712A189.png_1770537435161.png', '微信截图_20250127152704_20250127152712A189.png_1770537435161.png', 'http:/localhost:8080/public/微信截图_20250127152704_20250127152712A189.png_1770537435161.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 15:06:28.362807', '', '2026-02-08 15:06:28.362807', NULL, 'decc75a91c5348c5963b937fc2adc72c', 280836, '/public/1012海报_20240326194759A029.png_1770534388356.png', '1012海报_20240326194759A029.png_1770534388356.png', 'http:/localhost:8080/public/1012海报_20240326194759A029.png_1770534388356.png', '.png');
 INSERT INTO `sys_upload` (`status`, `del_flag`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `upload_id`, `size`, `file_name`, `new_file_name`, `url`, `ext`) VALUES ('0', '0', '', '2026-02-08 13:11:13.071911', '', '2026-02-08 13:11:13.071911', NULL, 'ea5d13917184494abc4feea81de091b3', 96217, '/public/1225-_20240105162138A010.jpg_1770527473068.jpeg', '1225-_20240105162138A010.jpg_1770527473068.jpeg', 'http:/localhost:8080/public/1225-_20240105162138A010.jpg_1770527473068.jpeg', '.jpeg');
@@ -1687,31 +1993,31 @@ DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user` (
   `user_id` int NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `dept_id` int DEFAULT NULL COMMENT '部门ID',
-  `user_name` varchar(30) NOT NULL COMMENT '用户账号',
-  `nick_name` varchar(30) NOT NULL COMMENT '用户昵称',
-  `user_type` varchar(2) NOT NULL DEFAULT '00' COMMENT '用户类型',
-  `email` varchar(50) NOT NULL DEFAULT '' COMMENT '邮箱',
-  `phonenumber` varchar(11) NOT NULL DEFAULT '' COMMENT '手机号码',
-  `sex` char(1) NOT NULL DEFAULT '0' COMMENT '性别',
-  `password` varchar(200) NOT NULL DEFAULT '' COMMENT '用户登录密码',
-  `status` char(1) NOT NULL DEFAULT '0' COMMENT '状态',
-  `del_flag` char(1) NOT NULL DEFAULT '0' COMMENT '删除标志',
-  `login_ip` varchar(128) NOT NULL DEFAULT '' COMMENT '最后登录IP',
-  `create_by` varchar(64) NOT NULL DEFAULT '' COMMENT '创建者',
+  `user_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '用户账号',
+  `nick_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '用户昵称',
+  `user_type` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '00' COMMENT '用户类型',
+  `email` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '邮箱',
+  `phonenumber` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '手机号码',
+  `sex` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '性别',
+  `password` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '用户登录密码',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '状态',
+  `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '0' COMMENT '删除标志',
+  `login_ip` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '最后登录IP',
+  `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '创建者',
   `create_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) COMMENT '创建时间',
-  `update_by` varchar(64) NOT NULL DEFAULT '' COMMENT '更新者',
+  `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6) COMMENT '更新时间',
-  `remark` varchar(500) DEFAULT NULL COMMENT '备注',
-  `avatar` varchar(255) NOT NULL DEFAULT '' COMMENT '头像地址',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL COMMENT '备注',
+  `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '' COMMENT '头像地址',
   `login_date` timestamp NULL DEFAULT NULL COMMENT '最后登录时间',
-  PRIMARY KEY (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户信息表';
+  PRIMARY KEY (`user_id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='用户信息表';
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
 BEGIN;
-INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `password`, `status`, `del_flag`, `login_ip`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `avatar`, `login_date`) VALUES (1, 103, 'admin', 'cms-admin', '00', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '::1', 'admin', '2025-02-28 16:52:10.000000', '', '2026-02-08 16:30:37.000000', '管理员', '', '2026-02-08 16:30:38');
+INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `password`, `status`, `del_flag`, `login_ip`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `avatar`, `login_date`) VALUES (1, 103, 'admin', 'cms-admin', '00', 'ry@163.com', '15888888888', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '::1', 'admin', '2025-02-28 16:52:10.000000', '', '2026-02-14 12:53:40.000000', '管理员', '', '2026-02-14 12:53:41');
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `password`, `status`, `del_flag`, `login_ip`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `avatar`, `login_date`) VALUES (2, 105, 'ry', 'cms-admin', '00', 'ry@qq.com', '15666666666', '1', '$2b$10$d4Z9Iq.v9J4pjX55I9mzRuPHsOMKLupOqxlb/UfbD9oYsYxd5ezeS', '0', '0', '127.0.0.1', 'admin', '2025-02-28 16:52:10.000000', '', NULL, '测试员', '', NULL);
 INSERT INTO `sys_user` (`user_id`, `dept_id`, `user_name`, `nick_name`, `user_type`, `email`, `phonenumber`, `sex`, `password`, `status`, `del_flag`, `login_ip`, `create_by`, `create_time`, `update_by`, `update_time`, `remark`, `avatar`, `login_date`) VALUES (100, 100, 'cms_admin', '内容审核员', '10', '', '', '0', '$2b$10$vAY7HE78VKyY7WnQ9m/X5.oOPRb6lCE.xOyFPJwXIcySmspdUg7Zu', '0', '0', '::1', 'admin', '2026-02-08 16:14:50.431172', 'admin', '2026-02-08 16:38:30.000000', NULL, '', '2026-02-08 16:38:31');
 COMMIT;
@@ -1723,8 +2029,8 @@ DROP TABLE IF EXISTS `sys_user_post`;
 CREATE TABLE `sys_user_post` (
   `user_id` int NOT NULL COMMENT '用户ID',
   `post_id` int NOT NULL COMMENT '岗位ID',
-  PRIMARY KEY (`user_id`,`post_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户与岗位关联表';
+  PRIMARY KEY (`user_id`,`post_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='用户与岗位关联表';
 
 -- ----------------------------
 -- Records of sys_user_post
@@ -1739,8 +2045,8 @@ DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role` (
   `user_id` int NOT NULL COMMENT '用户ID',
   `role_id` int NOT NULL COMMENT '角色ID',
-  PRIMARY KEY (`user_id`,`role_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户和角色关联表';
+  PRIMARY KEY (`user_id`,`role_id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='用户和角色关联表';
 
 -- ----------------------------
 -- Records of sys_user_role
