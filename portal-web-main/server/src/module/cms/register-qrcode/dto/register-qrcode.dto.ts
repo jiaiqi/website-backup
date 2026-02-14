@@ -3,25 +3,10 @@ import { IsString, IsNumber, IsOptional, IsNotEmpty } from 'class-validator';
 import { PagingDto } from 'src/common/dto/index';
 
 export class CreateRegisterQrcodeDto {
-  @ApiProperty({ description: '页面标题' })
-  @IsString()
-  @IsNotEmpty()
-  title: string;
-
-  @ApiProperty({ description: '顶部横幅图片' })
-  @IsString()
-  @IsNotEmpty()
-  bannerImage: string;
-
-  @ApiProperty({ description: '二维码图片' })
-  @IsString()
-  @IsNotEmpty()
-  qrcodeImage: string;
-
-  @ApiPropertyOptional({ description: '描述文字' })
+  @ApiPropertyOptional({ description: '二维码图片' })
   @IsString()
   @IsOptional()
-  description?: string;
+  qrcodeImage?: string;
 
   @ApiPropertyOptional({ description: '背景颜色', default: '#c41e3a' })
   @IsString()
@@ -47,11 +32,6 @@ export class UpdateRegisterQrcodeDto extends CreateRegisterQrcodeDto {
 }
 
 export class ListRegisterQrcodeDto extends PagingDto {
-  @ApiPropertyOptional({ description: '页面标题' })
-  @IsString()
-  @IsOptional()
-  title?: string;
-
   @ApiPropertyOptional({ description: '状态：0禁用 1启用' })
   @IsString()
   @IsOptional()
@@ -62,17 +42,8 @@ export class RegisterQrcodeResponseDto {
   @ApiProperty({ description: 'ID' })
   id: number;
 
-  @ApiProperty({ description: '页面标题' })
-  title: string;
-
-  @ApiProperty({ description: '顶部横幅图片' })
-  bannerImage: string;
-
   @ApiProperty({ description: '二维码图片' })
   qrcodeImage: string;
-
-  @ApiProperty({ description: '描述文字' })
-  description: string;
 
   @ApiProperty({ description: '背景颜色' })
   backgroundColor: string;

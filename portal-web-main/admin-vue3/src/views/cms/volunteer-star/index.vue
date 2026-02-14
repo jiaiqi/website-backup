@@ -101,7 +101,6 @@ const data = reactive({
   form: {},
   rules: {
     name: [{ required: true, message: '姓名不能为空', trigger: 'blur' }],
-    avatar: [{ required: true, message: '头像不能为空', trigger: 'blur' }],
     serviceHours: [{ required: true, message: '服务时长不能为空', trigger: 'blur' }]
   }
 })

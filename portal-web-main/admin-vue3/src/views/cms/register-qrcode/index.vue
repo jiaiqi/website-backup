@@ -8,15 +8,10 @@
 
     <el-table v-loading="loading" :data="qrcodeList">
       <el-table-column label="ID" align="center" prop="id" width="80" />
-      <el-table-column label="页面标题" align="left" prop="title" />
-      <el-table-column label="横幅图片" align="center" prop="bannerImage" width="120">
-        <template #default="scope">
-          <el-image v-if="scope.row.bannerImage" :src="getFullImageUrl(scope.row.bannerImage)" style="width: 100px; height: 50px; object-fit: cover;" />
-        </template>
-      </el-table-column>
       <el-table-column label="二维码" align="center" prop="qrcodeImage" width="100">
         <template #default="scope">
           <el-image v-if="scope.row.qrcodeImage" :src="getFullImageUrl(scope.row.qrcodeImage)" style="width: 60px; height: 60px; object-fit: cover;" />
+          <span v-else class="text-gray">未上传</span>
         </template>
       </el-table-column>
       <el-table-column label="背景色" align="center" prop="backgroundColor" width="100">
@@ -42,21 +37,11 @@
 
     <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
 
-    <el-dialog :title="title" v-model="open" width="700px" append-to-body>
+    <el-dialog :title="title" v-model="open" width="600px" append-to-body>
       <el-form ref="qrcodeRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="页面标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入页面标题" />
-        </el-form-item>
-        <el-form-item label="横幅图片" prop="bannerImage">
-          <image-upload v-model="form.bannerImage" />
-          <span class="text-gray text-sm">建议尺寸：1920x400像素</span>
-        </el-form-item>
-        <el-form-item label="二维码图片" prop="qrcodeImage">
+        <el-form-item label="二维码图片">
           <image-upload v-model="form.qrcodeImage" />
           <span class="text-gray text-sm">建议尺寸：400x400像素</span>
-        </el-form-item>
-        <el-form-item label="描述文字">
-          <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入描述文字" />
         </el-form-item>
         <el-form-item label="背景颜色">
           <el-color-picker v-model="form.backgroundColor" />
@@ -108,11 +93,7 @@ const queryParams = ref({
 
 const data = reactive({
   form: {},
-  rules: {
-    title: [{ required: true, message: '页面标题不能为空', trigger: 'blur' }],
-    bannerImage: [{ required: true, message: '横幅图片不能为空', trigger: 'blur' }],
-    qrcodeImage: [{ required: true, message: '二维码图片不能为空', trigger: 'blur' }]
-  }
+  rules: {}
 })
 
 const { form, rules } = toRefs(data)
@@ -178,10 +159,7 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    title: undefined,
-    bannerImage: undefined,
     qrcodeImage: undefined,
-    description: '',
     backgroundColor: '#c41e3a',
     sortOrder: 0,
     status: '1'

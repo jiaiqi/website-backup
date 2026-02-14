@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
+import { Repository } from 'typeorm';
 import { RegisterQrcodeEntity } from './entities/register-qrcode.entity';
 import {
   CreateRegisterQrcodeDto,
@@ -48,10 +48,9 @@ export class RegisterQrcodeService {
   }
 
   async findList(query: ListRegisterQrcodeDto) {
-    const { pageNum = 1, pageSize = 10, title, status } = query;
+    const { pageNum = 1, pageSize = 10, status } = query;
 
     const where: any = { delFlag: '0' };
-    if (title) where.title = Like(`%${title}%`);
     if (status) where.status = status;
 
     const [list, total] = await this.registerQrcodeRepository.findAndCount({

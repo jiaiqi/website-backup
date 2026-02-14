@@ -8,10 +8,10 @@ export class CreateVolunteerStarDto {
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: '头像图片' })
+  @ApiPropertyOptional({ description: '头像图片' })
   @IsString()
-  @IsNotEmpty()
-  avatar: string;
+  @IsOptional()
+  avatar?: string;
 
   @ApiProperty({ description: '服务时长(小时)' })
   @IsNumber()

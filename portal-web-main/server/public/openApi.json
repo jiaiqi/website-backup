@@ -9593,15 +9593,6 @@
             }
           },
           {
-            "name": "title",
-            "required": false,
-            "in": "query",
-            "description": "页面标题",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "status",
             "required": false,
             "in": "query",
@@ -12554,7 +12545,6 @@
         },
         "required": [
           "name",
-          "avatar",
           "serviceHours"
         ]
       },
@@ -12594,7 +12584,6 @@
         },
         "required": [
           "name",
-          "avatar",
           "serviceHours",
           "id"
         ]
@@ -12602,21 +12591,9 @@
       "CreateRegisterQrcodeDto": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "description": "页面标题"
-          },
-          "bannerImage": {
-            "type": "string",
-            "description": "顶部横幅图片"
-          },
           "qrcodeImage": {
             "type": "string",
             "description": "二维码图片"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述文字"
           },
           "backgroundColor": {
             "type": "string",
@@ -12633,31 +12610,14 @@
             "description": "状态：0禁用 1启用",
             "default": "1"
           }
-        },
-        "required": [
-          "title",
-          "bannerImage",
-          "qrcodeImage"
-        ]
+        }
       },
       "UpdateRegisterQrcodeDto": {
         "type": "object",
         "properties": {
-          "title": {
-            "type": "string",
-            "description": "页面标题"
-          },
-          "bannerImage": {
-            "type": "string",
-            "description": "顶部横幅图片"
-          },
           "qrcodeImage": {
             "type": "string",
             "description": "二维码图片"
-          },
-          "description": {
-            "type": "string",
-            "description": "描述文字"
           },
           "backgroundColor": {
             "type": "string",
@@ -12680,9 +12640,6 @@
           }
         },
         "required": [
-          "title",
-          "bannerImage",
-          "qrcodeImage",
           "id"
         ]
       }

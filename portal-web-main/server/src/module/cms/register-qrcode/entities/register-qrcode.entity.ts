@@ -11,17 +11,8 @@ export class RegisterQrcodeEntity {
   @PrimaryGeneratedColumn({ name: 'id' })
   id: number;
 
-  @Column({ name: 'title', length: 200, comment: '页面标题' })
-  title: string;
-
-  @Column({ name: 'banner_image', length: 500, comment: '顶部横幅图片' })
-  bannerImage: string;
-
-  @Column({ name: 'qrcode_image', length: 500, comment: '二维码图片' })
+  @Column({ name: 'qrcode_image', length: 500, nullable: true, comment: '二维码图片' })
   qrcodeImage: string;
-
-  @Column({ name: 'description', length: 500, nullable: true, comment: '描述文字' })
-  description: string;
 
   @Column({ name: 'background_color', length: 20, default: '#c41e3a', comment: '背景颜色' })
   backgroundColor: string;

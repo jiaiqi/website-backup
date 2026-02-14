@@ -14,7 +14,7 @@ export class VolunteerStarEntity {
   @Column({ name: 'name', length: 100, comment: '志愿者姓名' })
   name: string;
 
-  @Column({ name: 'avatar', length: 500, comment: '头像图片' })
+  @Column({ name: 'avatar', length: 500, nullable: true, comment: '头像图片' })
   avatar: string;
 
   @Column({ name: 'service_hours', type: 'int', default: 0, comment: '服务时长(小时)' })
