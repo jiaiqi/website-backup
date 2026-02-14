@@ -8,20 +8,14 @@
 
     <el-table v-loading="loading" :data="qrcodeList">
       <el-table-column label="ID" align="center" prop="id" width="80" />
-      <el-table-column label="二维码" align="center" prop="qrcodeImage" width="100">
-        <template #default="scope">
-          <el-image v-if="scope.row.qrcodeImage" :src="getFullImageUrl(scope.row.qrcodeImage)" style="width: 60px; height: 60px; object-fit: cover;" />
-          <span v-else class="text-gray">未上传</span>
-        </template>
-      </el-table-column>
-      <el-table-column label="背景色" align="center" prop="backgroundColor" width="100">
+      <el-table-column label="背景色" align="center" prop="backgroundColor" >
         <template #default="scope">
           <div class="color-preview" :style="{ backgroundColor: scope.row.backgroundColor }"></div>
           <span>{{ scope.row.backgroundColor }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="排序" align="center" prop="sortOrder" width="80" />
-      <el-table-column label="状态" align="center" prop="status" width="100">
+      <el-table-column label="排序" align="center" prop="sortOrder"/>
+      <el-table-column label="状态" align="center" prop="status" >
         <template #default="scope">
           <el-tag v-if="scope.row.status === '1'" type="success">启用</el-tag>
           <el-tag v-else type="info">禁用</el-tag>
@@ -39,10 +33,6 @@
 
     <el-dialog :title="title" v-model="open" width="600px" append-to-body>
       <el-form ref="qrcodeRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="二维码图片">
-          <image-upload v-model="form.qrcodeImage" />
-          <span class="text-gray text-sm">建议尺寸：400x400像素</span>
-        </el-form-item>
         <el-form-item label="背景颜色">
           <el-color-picker v-model="form.backgroundColor" />
           <span class="ml-2">{{ form.backgroundColor }}</span>
@@ -71,14 +61,6 @@
 import { listRegisterQrcode, getRegisterQrcode, addRegisterQrcode, updateRegisterQrcode, delRegisterQrcode } from '@/api/cms/registerQrcode'
 
 const { proxy } = getCurrentInstance()
-
-const baseUrl = import.meta.env.VITE_APP_BASE_API
-
-function getFullImageUrl(url) {
-  if (!url) return ''
-  if (url.startsWith('http')) return url
-  return baseUrl + url
-}
 
 const qrcodeList = ref([])
 const open = ref(false)
@@ -159,7 +141,6 @@ function cancel() {
 function reset() {
   form.value = {
     id: undefined,
-    qrcodeImage: undefined,
     backgroundColor: '#c41e3a',
     sortOrder: 0,
     status: '1'

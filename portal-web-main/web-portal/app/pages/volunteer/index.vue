@@ -103,11 +103,12 @@
     <!-- 底部 -->
     <footer class="main-footer">
       <div class="xl:w-[1170px] lg:w-[970px] md:w-[750px] h-auto mx-auto relative main-footer-bg">
-        <div class="lastfont">Copyright © 2024<a href="http://www.wyzyz.org/" target="_blank" rel="noreferrer">中国文联网络文艺传播中心</a>. 版权所有</div>
+        <!-- <div class="lastfont">Copyright © 2024<a href="http://www.wyzyz.org/" target="_blank" rel="noreferrer">中国文联网络文艺传播中心</a>. 版权所有</div>
         <div class="lastfont">技术支持:&nbsp;<a href="#" target="_blank" rel="noreferrer">文艺网（北京）传媒有限公司</a></div>
         <ul class="main-footerul">友情链接：<a href="http://www.cflac.org.cn/" target="_blank" rel="noreferrer"><u>中国文学艺术界联合会</u></a>&nbsp;<a href="http://www.wyzyz.org/" target="_blank" rel="noreferrer"><u>中国文艺志愿者</u></a>&nbsp;<a href="https://chinavolunteer.mca.gov.cn/site/home" target="_blank" rel="noreferrer"><u>全国志愿服务信息系统</u></a></ul>
         <div class="lastfont"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">京ICP备14006586号-2</a></div>
-      </div>
+     -->
+      </div> 
     </footer>
   </div>
 </template>
@@ -286,16 +287,15 @@ onMounted(async () => {
   height: 400px;
   padding: 0;
   width: 100%;
-  margin-top: 50px;
 }
 
-.main-footer-bg {
+/* .main-footer-bg {
   font-weight: 400;
   padding-top: 11%;
   color: #313d4f;
   font-size: 14px;
   text-align: center;
-}
+} */
 
 .lastfont {
   color: #313d4f;
