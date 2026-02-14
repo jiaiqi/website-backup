@@ -18,7 +18,7 @@ const article = ref<any>(null)
 
 const breadcrumbs = computed(() => [
   { name: '首页', path: '/' },
-  { name: '全国联动', path: '/cooperation' },
+  { name: '武汉联动', path: '/cooperation' },
   { name: article.value?.title || '文章详情', path: '' }
 ])
 

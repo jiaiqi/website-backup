@@ -18,7 +18,7 @@ const pageSize = ref(10)
 
 const breadcrumbs = [
   { name: '首页', path: '/' },
-  { name: '全国联动', path: '/cooperation' }
+  { name: '武汉联动', path: '/cooperation' }
 ]
 
 async function loadData() {
@@ -28,7 +28,7 @@ async function loadData() {
     articles.value = response.list
     total.value = response.total
   } catch (err) {
-    console.error('获取全国联动数据失败:', err)
+    console.error('获取武汉联动数据失败:', err)
     error.value = '获取数据失败，显示默认内容'
   } finally {
     loading.value = false
@@ -55,7 +55,7 @@ onMounted(() => {
           <!-- <div class="ant-tabs">
             <div class="ant-tabs-nav">
               <div class="ant-tabs-tab active">
-                <div class="ant-tabs-tab-btn">全国联动</div>
+                <div class="ant-tabs-tab-btn">武汉联动</div>
               </div>
             </div>
           </div> -->

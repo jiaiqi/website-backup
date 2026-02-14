@@ -31,7 +31,7 @@ async function executeSQLFile(filePath) {
       SELECT COUNT(*) AS '表彰激励文章数' FROM cms_article WHERE category_id = 4;
       SELECT COUNT(*) AS '公告公示文章数' FROM cms_article WHERE category_id = 5;
       SELECT COUNT(*) AS '专题文章数' FROM cms_article WHERE category_id = 6;
-      SELECT COUNT(*) AS '全国联动文章数' FROM cms_article WHERE category_id = 7;
+      SELECT COUNT(*) AS '武汉联动文章数' FROM cms_article WHERE category_id = 7;
     `);
     
     console.log('\n数据统计：');

@@ -38,7 +38,7 @@ db:
     logging: true
     multipleStatements: true
     dropSchema: false
-    synchronize: true
+    synchronize: false
     supportBigNumbers: true
     bigNumberStrings: true
 
@@ -71,6 +71,9 @@ perm:
         { path: '/cms/statistics/total', method: 'GET' },
         { path: '/cms/statistics/today', method: 'GET' },
         { path: '/cms/statistics/trend', method: 'GET' },
+        { path: '/cms/volunteer-statistics/portal/list', method: 'GET' },
+        { path: '/cms/volunteer-star/portal/list', method: 'GET' },
+        { path: '/cms/register-qrcode/portal/active', method: 'GET' },
       ]
 
 # 用户相关

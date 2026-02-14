@@ -29,7 +29,7 @@ const categoryNameMap: Record<string, string> = {
   'honor': '表彰激励',
   'notice': '公告公示',
   'special': '专题',
-  'cooperation': '全国联动'
+  'cooperation': '武汉联动'
 }
 
 const breadcrumbs = computed(() => [
@@ -106,7 +106,7 @@ function handlePageChange(page: number) {
               <NuxtLink to="/category/special" class="menu-link">专题</NuxtLink>
             </li>
             <li :class="{ active: categoryCode === 'cooperation' }">
-              <NuxtLink to="/category/cooperation" class="menu-link">全国联动</NuxtLink>
+              <NuxtLink to="/category/cooperation" class="menu-link">武汉联动</NuxtLink>
             </li>
           </ul>
         </div>
