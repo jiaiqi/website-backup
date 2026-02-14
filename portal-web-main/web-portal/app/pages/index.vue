@@ -488,7 +488,7 @@ onMounted(async () => {
                 :target="getArticleLink(item, '/news').target"
                 class="flex gap-4 pb-6 border-b border-gray-100 last:border-0">
                 <div v-if="item.image" class="w-[180px] h-[110px] flex-shrink-0 focus-img-box">
-                  <img :src="item.image" class="w-full h-full object-cover" />
+                  <img :src="getFullImageUrl(item.image)" class="w-full h-full object-cover" />
                 </div>
                 <div v-else class="w-[180px] h-[110px] flex-shrink-0 bg-gray-100"></div>
                 <div class="flex-1 flex flex-col justify-between py-1">

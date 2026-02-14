@@ -90,7 +90,7 @@
           <div v-for="star in stars" :key="star.id" class="w-1/4 px-[15px] float-left text-center pb-[30px] relative">
             <div class="relative">
                 <img class="voluntservicea-avatar max-w-full rounded-full h-[250px] w-[250px] border-solid border-4 border-[#ac8c5b]"
-                     :src="star.avatar || '/images/visitor_logo.3de96393.png'">
+                     :src="getFullImageUrl(star.avatar) || '/images/visitor_logo.3de96393.png'">
                 <span class="voluntservicea1">
                   <p>{{ star.name }}</p>({{ star.serviceHours }}小时)
                 </span>
@@ -114,6 +114,7 @@
 
 <script setup>
 const volunteer = useVolunteer()
+const { getFullImageUrl } = useImage()
 
 const statistics = ref([
   { statKey: 'users', statName: '注册用户数', statValue: 161368, unit: '人' },

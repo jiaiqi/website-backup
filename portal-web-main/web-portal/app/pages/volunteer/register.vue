@@ -21,7 +21,7 @@
 
 <script setup>
 const volunteer = useVolunteer()
-const runtimeConfig = useRuntimeConfig()
+const { getFullImageUrl } = useImage()
 
 const config = ref(null)
 
@@ -31,6 +31,8 @@ onMounted(async () => {
     if (data) {
       config.value = {
         ...data,
+        bannerImage: getFullImageUrl(data.bannerImage),
+        qrcodeImage: getFullImageUrl(data.qrcodeImage),
         description2: data.description?.split('，')[1] || '参与文艺志愿活动！'
       }
     }
