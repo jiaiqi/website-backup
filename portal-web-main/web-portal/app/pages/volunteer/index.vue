@@ -17,27 +17,27 @@
               <div class="relative w-full block bg-white mt-[7%] rounded-[50px] shadow-[0_1px_15px_0_rgba(0,0,0,0.1)]">
                 <div class="flex flex-row py-5 px-4">
                   <div class="entry-item">
-                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-user loginindexi"></i></a>
-                    <a href="/volunteer/register" class="loginindex">文艺志愿者登录</a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex"><i class="fa fa-user loginindexi"></i></a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex">文艺志愿者登录</a>
                   </div>
                   <div class="entry-item borderleft">
                     <a href="https://zg.wyzyz.org/rts/web/clav-xh-admin/PageHome" class="loginindex"><i class="fa fa-users loginindexi"></i></a>
                     <a href="https://zg.wyzyz.org/rts/web/clav-xh-admin/PageHome" class="loginindex">文艺志愿组织登录</a>
                   </div>
                   <div class="entry-item borderleft">
-                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-bullhorn loginindexi"></i></a>
-                    <a href="/volunteer/register" class="loginindex">重大活动(项目)申报</a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex"><i class="fa fa-bullhorn loginindexi"></i></a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex">重大活动(项目)申报</a>
                   </div>
                   <div class="entry-item borderleft">
-                    <a href="/volunteer/register" class="loginindex"><i class="fa fa-search loginindexi"></i></a>
-                    <a href="/volunteer/register" class="loginindex">文艺志愿组织查询</a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex"><i class="fa fa-search loginindexi"></i></a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex">文艺志愿组织查询</a>
                   </div>
                   <div class="entry-item borderleft z-[1000]">
-                    <NuxtLink to="/volunteer/register" class="loginindex"><i class="fa fa-user-plus loginindexi"></i></NuxtLink>
-                    <NuxtLink to="/volunteer/register" class="loginindex">文艺志愿者注册</NuxtLink>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex"><i class="fa fa-user-plus loginindexi"></i></a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex">文艺志愿者注册</a>
                   </div>
                   <div class="entry-item borderleft z-[1000] flex items-end">
-                    <a href="/volunteer/register" class="loginindex">操作文档</a>
+                    <a href="javascript:;" @click="openRegisterDialog" class="loginindex">操作文档</a>
                   </div>
                   <div class="entry-item"></div>
                 </div>
@@ -110,12 +110,34 @@
      -->
       </div> 
     </footer>
+
+    <!-- 注册弹窗 -->
+    <Teleport to="body">
+      <div v-if="showRegisterDialog" class="register-dialog-overlay" @click.self="closeRegisterDialog">
+        <div class="register-dialog-content">
+          <button class="register-dialog-close" @click="closeRegisterDialog">
+            <i class="fa fa-times"></i>
+          </button>
+          <div class="register-dialog-body" :style="{ backgroundColor: registerConfig?.backgroundColor || '#B03023' }">
+            <img 
+              :src="registerConfig?.bannerImage || '/images/register-banner.png'" 
+              class="register-banner" 
+              alt="banner"
+              @error="$event.target.src = '/images/register-banner.png'"
+            >
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
 const volunteer = useVolunteer()
 const { getFullImageUrl } = useImage()
+
+const showRegisterDialog = ref(false)
+const registerConfig = ref(null)
 
 const statistics = ref([
   { statKey: 'users', statName: '注册用户数', statValue: 161368, unit: '人' },
@@ -135,8 +157,27 @@ const stars = ref([
   { id: 8, name: '宋子奇', serviceHours: 2212, avatar: '' }
 ])
 
+function openRegisterDialog() {
+  showRegisterDialog.value = true
+  document.body.style.overflow = 'hidden'
+}
+
+function closeRegisterDialog() {
+  showRegisterDialog.value = false
+  document.body.style.overflow = ''
+}
+
 onMounted(async () => {
   try {
+    const qrcodeData = await volunteer.getRegisterQrcode()
+    if (qrcodeData) {
+      registerConfig.value = {
+        ...qrcodeData,
+        bannerImage: getFullImageUrl(qrcodeData.bannerImage),
+        qrcodeImage: getFullImageUrl(qrcodeData.qrcodeImage)
+      }
+    }
+
     const statsData = await volunteer.getStatistics()
     if (statsData && statsData.length > 0) {
       statistics.value = statsData
@@ -326,5 +367,87 @@ onMounted(async () => {
   content: "";
   display: table;
   clear: both;
+}
+
+/* 注册弹窗样式 */
+.register-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.register-dialog-content {
+  position: relative;
+  max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.register-dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.register-dialog-close:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+.register-dialog-close i {
+  font-size: 18px;
+  color: #333;
+}
+
+.register-dialog-body {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.register-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .register-dialog-content {
+    max-width: 95%;
+    max-height: 95vh;
+  }
+
+  .register-dialog-close {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+  }
+
+  .register-dialog-close i {
+    font-size: 16px;
+  }
 }
 </style>
