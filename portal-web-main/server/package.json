@@ -1,5 +1,5 @@
 {
-  "name": "nest-v10",
+  "name": "server",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -8,6 +8,7 @@
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "dev": "cross-env NODE_ENV=development nest start --watch",
     "start": "npm run start:dev",
     "start:dev": "cross-env NODE_ENV=development nest start --watch",
     "start:test": "cross-env NODE_ENV=test nest start --watch",

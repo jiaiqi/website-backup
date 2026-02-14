@@ -1,0 +1,22 @@
+{
+  "name": "portal-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "文艺志愿服务智慧平台 - Monorepo",
+  "scripts": {
+    "dev": "pnpm run /dev:/",
+    "dev:web": "pnpm --filter web-portal dev",
+    "dev:admin": "pnpm --filter admin-vue3 dev",
+    "dev:server": "pnpm --filter server start:dev",
+    "build": "pnpm -r run build",
+    "build:web": "pnpm --filter web-portal build",
+    "build:admin": "pnpm --filter admin-vue3 build:prod",
+    "build:server": "pnpm --filter server build",
+    "lint": "pnpm -r run lint",
+    "clean": "pnpm -r exec rm -rf node_modules && rm -rf node_modules"
+  },
+  "packageManager": "pnpm@10.19.0",
+  "engines": {
+    "node": ">=18"
+  }
+}

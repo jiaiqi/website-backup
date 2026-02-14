@@ -1,4 +1,8 @@
-packages: []
+packages:
+  - 'admin-vue3'
+  - 'server'
+  - 'web-portal'
+
 catalogs:
   build:
     '@nuxt/devtools': ^3.0.0-beta.2
@@ -22,12 +26,16 @@ catalogs:
     vue-tsc: ^3.1.2
   frontend:
     '@vueuse/core': ^14.0.0
+    dayjs: ^1.11.19
     pinia: ^3.0.3
     vue: ^3.5.22
   icons:
     '@iconify-json/carbon': ^1.2.14
     '@iconify-json/twemoji': ^1.2.4
+
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - esbuild
   - unrs-resolver
+catalog:
+  dayjs: ^1.11.19
