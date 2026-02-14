@@ -155,7 +155,7 @@ function handleUpdate(row) {
   reset()
   const categoryId = row.categoryId || ids.value[0]
   getCategory(categoryId).then(res => {
-    form.value = res
+    form.value = res.data || res
     open.value = true
     title.value = '修改分类'
   })
